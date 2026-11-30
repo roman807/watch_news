@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-11-30</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-11-30 17:02 CET · 15 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 15 new articles — 3 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 3 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 2 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 2 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>, 2 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 1 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 1 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, and 1 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>.
+      
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Independent watchmaker Simon Brette and enamelist Anita Porchet collaborate on the platinum &#34;Sound in the Mist&#34; for charity at Phillips Time for Art.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/simon-brette-and-anita-porchets-chronometre-artisans-sound-in-the-mist-offered-for-charity-at-time-f" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Blancpain unveils the world&#39;s first inclined flying carrousel in a full sapphire case priced at CHF 380,000.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/last-week-in-watches-blancpain-tilts-its-carrousel-bremont-adds-a-perpetual-calendar/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+        <li>
+          Louis Vuitton launches a surface-hardened stainless steel Tambour Convergence Mirror Steel with a Vickers hardness of 1,130 HV.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/introducing-the-louis-vuitton-tambour-convergence-mirror-steel/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Microbrand highlights include Tusenö&#39;s new Shellback GMT and Formex&#39;s dolerite-dial Essence 39 Castle Rock limited edition.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/new-tuseno-shellback-gmt/" target="_blank" rel="noopener">Fratello</a><span class="sep">·</span><a href="https://monochrome-watches.com/formex-x-scottish-watches-essence-39-castle-rock-limited-edition-dolerite-stone-dial-chronometer-introdcing-price/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+        <li>
+          Seiko and Honda team up on a limited-edition 5 Sports Field watch celebrating the cult-classic MOTOCOMPO scooter.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/seiko-motocompo-seiko-5-video/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    <p class="empty">No business news today.</p>
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Bell &amp; Ross — BR-05 Moonphase</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Black aventurine dial</li><li>Moonphase complication</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-blancpain-tilts-its-carrousel-bremont-adds-a-perpetual-calendar/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Blancpain Tilts Its Carrousel, Bremont Adds a Perpetual Calendar</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Blancpain — Carrousel Incliné</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Full sapphire case</li>
+            <li>World&#39;s first inclined flying carrousel</li>
+            <li>Price: CHF 380,000</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-blancpain-tilts-its-carrousel-bremont-adds-a-perpetual-calendar/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Blancpain Tilts Its Carrousel, Bremont Adds a Perpetual Calendar</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">CIGA Design — Zodiac Year of the Goat Regulator Tourbillon</div>
+        
+          <ul class="specs">
+            <li>Size: 43mm</li>
+            <li>Movement: Hand-wound CD-18-GR caliber</li>
+            
+            <li>Case material: Grade 2 titanium</li>
+            <li>Regulator tourbillon</li><li>Iridescent green mother-of-pearl dial with 24K-gilded goats</li><li>Limited edition of 365 pieces</li>
+            <li>Price: US$2,699</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/ciga-design-unveils-the-zodiac-year-of-the-goat-regulator-tourbillon/" target="_blank" rel="noopener">Fratello: CIGA Design Unveils The Zodiac Year Of The Goat Regulator Tourbillon</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Formex — Essence 39 Castle Rock</div>
+        
+          <ul class="specs">
+            <li>Size: 39mm</li>
+            <li>Movement: COSC-certified Sellita SW200-2 Power+</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>Dial crafted from dolerite volcanic rock</li><li>Limited edition of 100 pieces</li><li>65-hour power reserve</li>
+            <li>Price: CHF 2,060 (GBP 1,970)</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/formex-x-scottish-watches-essence-39-castle-rock-limited-edition-dolerite-stone-dial-chronometer-introdcing-price/" target="_blank" rel="noopener">Monochrome: Introducing – Formex x Scottish Watches Essence 39 Castle Rock Limited Edition</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Franck Muller — Cintrée Curvex Pink Panther</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Black PVD</li>
+            <li>Bamford Watch Department collaboration</li><li>Pink Panther theme with arm-shaped hands</li><li>Hidden pink Super-LumiNova paw prints</li><li>Limited to 50 pieces</li><li>Black suede strap with pink contrast stitching</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/new-release-franck-muller-cintree-curvex-x-bamford-watch-department-pink-panther/" target="_blank" rel="noopener">aBlogtoWatch: New Release: Franck Muller Cintrée Curvex X Bamford Watch Department Pink Panther</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Louis Vuitton — Tambour Convergence Mirror Steel</div>
+        
+          <ul class="specs">
+            <li>Size: 37mm</li>
+            
+            
+            <li>Case material: Surface-hardened stainless steel</li>
+            <li>Vickers hardness of 1,130 HV</li><li>Mirror-polished case</li>
+            <li>Price: $25,200</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/introducing-the-louis-vuitton-tambour-convergence-mirror-steel/" target="_blank" rel="noopener">Fratello: Introducing The Louis Vuitton Tambour Convergence Mirror Steel: U Can’t Touch This</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Mermont — La Parfaite</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: La Joux-Perret cal. D101</li>
+            
+            <li>Case material: Platinum case with tantalum back</li>
+            <li>Single-hand &#39;philosopher&#39;s watch&#39;</li><li>Assembled and regulated to +/- 3 seconds per day by Nicolas Delaloye</li>
+            <li>Price: CHF 12,500 to CHF 15,000</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/11/mermont-la-parfaite.html" target="_blank" rel="noopener">SJX: One Hand, Three Dials: Mermont Refreshes La Parfaite</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Mido — Commander 1959</div>
+        
+          <ul class="specs">
+            <li>Size: 37mm</li>
+            <li>Movement: ETA 2836-2</li>
+            
+            
+            <li>Textured salmon-pink dial with concentric guilloché-style pattern</li><li>Monocoque case</li><li>Aquadura cork-crown sealing</li><li>Milanese mesh bracelet</li><li>Domed acrylic crystal</li>
+            <li>Price: EUR 790</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/mido-commander-1959-textured-salmon-pink-dial-mesh-steel-bracelet-2026-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The New Mido Commander 1959 with a Textured Salmon-Pink Dial</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Seiko — 5 Sports Honda MOTOCOMPO</div>
+        
+          <ul class="specs">
+            <li>Size: 36.4mm</li>
+            <li>Movement: 4R36</li>
+            
+            <li>Case material: Black-coated</li>
+            <li>Honda MOTOCOMPO scooter collaboration</li><li>Vibrant yellow dial with scooter-inspired graphics</li><li>Red-tinted exhibition caseback</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-motocompo-seiko-5-video/" target="_blank" rel="noopener">Time+Tide: Seiko teams up with Honda to celebrate one of Japan’s coolest little motorcycles</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Simon Brette — Chronomètre Artisans &#34;Sound in the Mist&#34;</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Platinum</li>
+            <li>Grand Feu enamel dial by Anita Porchet</li><li>Charity auction at Phillips Time for Art</li>
+            <li>Price: $60,000 estimated starting price</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/simon-brette-and-anita-porchets-chronometre-artisans-sound-in-the-mist-offered-for-charity-at-time-f" target="_blank" rel="noopener">Hodinkee: Introducing: Simon Brette And Anita Porchet&#39;s Chronomètre Artisans &#34;Sound in the Mist,&#34; Offered For Charity At Time For Art</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Tusenö — Shellback GMT</div>
+        
+          <ul class="specs">
+            <li>Size: 39mm</li>
+            
+            <li>Water resistance: 200m</li>
+            
+            <li>Linen-textured sandwich dial</li><li>Two-tone ceramic bezels</li><li>12mm slim profile</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/new-tuseno-shellback-gmt/" target="_blank" rel="noopener">Fratello: Tusenö’s New Shellback GMT Challenges The Best Affordable Competitors</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Ukiyo — Kosai and Suigetsu</div>
+        
+          <ul class="specs">
+            <li>Size: 37mm</li>
+            
+            
+            <li>Case material: Stainless steel</li>
+            <li>Grand Feu enamel dials</li><li>Japanese aesthetics</li><li>Total production limited to 50 watches per year</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/discovering-ukiyo-watches-a-new-french-brand-specialised-in-grand-feu-enamel-dials/" target="_blank" rel="noopener">Monochrome: Introducing – Discovering Ukiyo Watches, a New French Brand Specialised in Grand Feu Enamel Dials</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Vacheron Constantin — Métiers d&#39;Art Year of the Goat</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Hand-engraved gold</li>
+            <li>Hand-engraved gold</li><li>Grand feu enamel</li><li>Limited editions</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-blancpain-tilts-its-carrousel-bremont-adds-a-perpetual-calendar/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Blancpain Tilts Its Carrousel, Bremont Adds a Perpetual Calendar</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">CIGA Design — Zodiac Year of the Goat Regulator Tourbillon</div>
+        <p class="note">First in-house designed regulator tourbillon; limited to 365 pieces; inspired by a Ming Dynasty painting.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/ciga-design-unveils-the-zodiac-year-of-the-goat-regulator-tourbillon/" target="_blank" rel="noopener">Fratello: CIGA Design Unveils The Zodiac Year Of The Goat Regulator Tourbillon</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Formex — AirField</div>
+        <p class="note">Hybrid field and pilot watch in hardened titanium (900 Vickers) with four new grained dial options.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/formex-airfield-hands-on/" target="_blank" rel="noopener">Time+Tide: The New Formex AirField Is Not The Pilot Watch You Think It Is</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Formex — Essence 39 Castle Rock</div>
+        <p class="note">Collaboration with Scottish Watches; dial crafted from dolerite volcanic rock; COSC-certified; limited to 100 pieces.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/formex-x-scottish-watches-essence-39-castle-rock-limited-edition-dolerite-stone-dial-chronometer-introdcing-price/" target="_blank" rel="noopener">Monochrome: Introducing – Formex x Scottish Watches Essence 39 Castle Rock Limited Edition</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Mermont — La Parfaite</div>
+        <p class="note">Three limited-edition dial variations of the minimalist single-hand platinum watch; regulated to +/- 3 seconds per day by Nicolas Delaloye.</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/11/mermont-la-parfaite.html" target="_blank" rel="noopener">SJX: One Hand, Three Dials: Mermont Refreshes La Parfaite</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Tusenö — Shellback GMT</div>
+        <p class="note">Swedish microbrand; compact travel watch with linen-textured sandwich dial and two-tone ceramic bezel.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/new-tuseno-shellback-gmt/" target="_blank" rel="noopener">Fratello: Tusenö’s New Shellback GMT Challenges The Best Affordable Competitors</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Ukiyo — Kosai and Suigetsu</div>
+        <p class="note">New French brand specialized in handcrafted Grand Feu enamel dials inspired by Japanese aesthetics; limited to 50 watches per year total production.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/discovering-ukiyo-watches-a-new-french-brand-specialised-in-grand-feu-enamel-dials/" target="_blank" rel="noopener">Monochrome: Introducing – Discovering Ukiyo Watches, a New French Brand Specialised in Grand Feu Enamel Dials</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Franck Muller — Cintrée Curvex Pink Panther</div>
+        <p class="note">Bamford Watch Department collaboration featuring playful Pink Panther hands and hidden luminous paw prints; limited to 50 pieces.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/new-release-franck-muller-cintree-curvex-x-bamford-watch-department-pink-panther/" target="_blank" rel="noopener">aBlogtoWatch: New Release: Franck Muller Cintrée Curvex X Bamford Watch Department Pink Panther</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Simon Brette — Chronomètre Artisans &#34;Sound in the Mist&#34;</div>
+        <p class="note">Collaboration with enamelist Anita Porchet for charity auction at Phillips Time for Art; potentially Porchet&#39;s final collaboration.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/simon-brette-and-anita-porchets-chronometre-artisans-sound-in-the-mist-offered-for-charity-at-time-f" target="_blank" rel="noopener">Hodinkee: Introducing: Simon Brette And Anita Porchet&#39;s Chronomètre Artisans &#34;Sound in the Mist,&#34; Offered For Charity At Time For Art</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Bell &amp; Ross</div>
+        <p class="models">BR-05 Moonphase</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-blancpain-tilts-its-carrousel-bremont-adds-a-perpetual-calendar/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Blancpain Tilts Its Carrousel, Bremont Adds a Perpetual Calendar</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Blancpain</div>
+        <p class="models">Carrousel Incliné</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-blancpain-tilts-its-carrousel-bremont-adds-a-perpetual-calendar/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Blancpain Tilts Its Carrousel, Bremont Adds a Perpetual Calendar</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Bremont</div>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-blancpain-tilts-its-carrousel-bremont-adds-a-perpetual-calendar/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Blancpain Tilts Its Carrousel, Bremont Adds a Perpetual Calendar</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Citizen</div>
+        <p class="models">ATTESA Ever Since</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/hands-on-limited-edition-citizen-attesa-ever-since-blends-atomic-precision-with-wintry-magic/" target="_blank" rel="noopener">aBlogtoWatch: Hands-On: The Citizen ATTESA Ever Since Blends Atomic Precision With Wintry Magic</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Frederique Constant</div>
+        <p class="models">Highlife Moonphase Date Manufacture</p>
+        <div class="links">
+          <a href="https://wornandwound.com/review/hands-on-the-frederique-constant-highlife-moonphase-date-manufacture/" target="_blank" rel="noopener">Worn &amp; Wound: Hands-On: the Frederique Constant Highlife Moonphase Date Manufacture</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Louis Vuitton</div>
+        <p class="models">Tambour Convergence Mirror Steel</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/introducing-the-louis-vuitton-tambour-convergence-mirror-steel/" target="_blank" rel="noopener">Fratello: Introducing The Louis Vuitton Tambour Convergence Mirror Steel: U Can’t Touch This</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Mido</div>
+        <p class="models">Commander 1959</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/mido-commander-1959-textured-salmon-pink-dial-mesh-steel-bracelet-2026-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The New Mido Commander 1959 with a Textured Salmon-Pink Dial</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Seiko</div>
+        <p class="models">5 Sports Honda MOTOCOMPO</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-motocompo-seiko-5-video/" target="_blank" rel="noopener">Time+Tide: Seiko teams up with Honda to celebrate one of Japan’s coolest little motorcycles</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Vacheron Constantin</div>
+        <p class="models">Métiers d&#39;Art Year of the Goat</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-blancpain-tilts-its-carrousel-bremont-adds-a-perpetual-calendar/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Blancpain Tilts Its Carrousel, Bremont Adds a Perpetual Calendar</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
