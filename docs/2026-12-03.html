@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-03</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-03 17:15 CET · 19 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 19 new articles — 3 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 3 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 3 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 3 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 3 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 3 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>, and 1 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>.
+       No new articles from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>.
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Vacheron Constantin unveils the unique 47mm Acanthus Leaves with 15 complications and a hand-engraved white gold case.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/a-double-sided-masterpiece-vacheron-constantin-unveils-the-unique-acanthus-leaves/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+        <li>
+          Parmigiani Fleurier marks 30 years with the one-off L’Ondine pocket watch, housing a restored early-1900s minute repeater chronograph.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/a-vintage-heart-reborn-inside-the-one-off-parmigiani-fleurier-l-ondine-pocket-watch-chronograph-minute-repeater-introducing/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+        <li>
+          Nivada Grenchen caps its centenary with limited stone-dial Chronomaster and Super Antarctic editions starting at $1,680.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/stone-dials-for-the-nivada-chronomaster-super-antarctic-100-years-introducing-price/" target="_blank" rel="noopener">Monochrome</a><span class="sep">·</span><a href="https://timeandtidewatches.com/nivada-grenchen-100-years-stone-dials-introducing/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          Alain Silberstein relaunches as a Geneva haute-horology house with a CHF 84,000 limited subscription trio.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/alain-silberstein-relaunch-collection-introducing/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          Filippo Loreti partners with Mr Bean on three character-themed watches including a mechaquartz chronograph inspired by his lime-green Mini.
+          
+            <span class="bullet-links"><a href="https://www.ablogtowatch.com/new-release-filippo-loreti-x-mr-bean-watches/" target="_blank" rel="noopener">aBlogtoWatch</a><span class="sep">·</span><a href="https://timeandtidewatches.com/filippo-loreti-mr-bean-introducing/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">Changing priorities of the luxury watch industry</div>
+        <p class="note">Alfred Lung discusses the rise of Chinese watchmaking, the shift toward direct-to-consumer sales, the decline of traditional retail, and the need for renewed investment in product innovation.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/the-superlative-podcast-profit-over-passion-the-changing-priorities-of-the-luxury-watch-industry-with-alfred-lung/" target="_blank" rel="noopener">aBlogtoWatch: The SUPERLATIVE Podcast: Profit Over Passion — The Changing Priorities Of The Luxury Watch Industry With Alfred Lung</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Alain Silberstein — Skirkel Arty, Kawaii Retro-Jumper and Pikto Secret Tourbillon</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Bauhaus-inspired trio</li><li>Pikto Secret Tourbillon</li><li>Limited to 40 subscription sets</li>
+            <li>Price: CHF 84,000</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/alain-silberstein-relaunch-collection-introducing/" target="_blank" rel="noopener">Time+Tide: Alain Silberstein celebrates 40 years with its entry into haute horology</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Filippo Loreti — Mr Bean Collection (Teddy, The Sartorial, The Driver)</div>
+        
+          <ul class="specs">
+            <li>Size: 38mm / 39mm</li>
+            <li>Movement: Seiko NH35 automatic and Seiko mechaquartz</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>Teddy portrait dial</li><li>Herringbone dial</li><li>Lime-green Mini-inspired chronograph</li><li>Custom caseback engravings</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/new-release-filippo-loreti-x-mr-bean-watches/" target="_blank" rel="noopener">aBlogtoWatch: New Release: Filippo Loreti X Mr. Bean Watches</a><a href="https://timeandtidewatches.com/filippo-loreti-mr-bean-introducing/" target="_blank" rel="noopener">Time+Tide: Mr Bean finally gets his timing right with three surprisingly wearable Filippo Loreti watches</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Nivada Grenchen — Chronomaster (Stone Dials)</div>
+        
+          <ul class="specs">
+            <li>Size: 38mm</li>
+            <li>Movement: Manual-wind Landeron</li>
+            
+            
+            <li>Stone dial options</li><li>Tool-free interchangeable bezel system</li><li>Limited to 100 pieces per variant</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/stone-dials-for-the-nivada-chronomaster-super-antarctic-100-years-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – Stone Dials for the Nivada Chronomaster &amp; Super Antarctic 100 Years</a><a href="https://timeandtidewatches.com/nivada-grenchen-100-years-stone-dials-introducing/" target="_blank" rel="noopener">Time+Tide: A Stony Centennial: Nivada Grenchen Adds More Dials To The Celebration</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Nivada Grenchen — Super Antarctic 100 Years (Stone Dials)</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: Automatic, La Joux-Perret G101</li>
+            
+            
+            <li>Stone dial options: green aventurine, blue aventurine, meteorite, tiger eye</li><li>68-hour power reserve</li><li>Limited to 100 pieces per variant</li>
+            <li>Price: $1,680 (starting)</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/stone-dials-for-the-nivada-chronomaster-super-antarctic-100-years-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – Stone Dials for the Nivada Chronomaster &amp; Super Antarctic 100 Years</a><a href="https://timeandtidewatches.com/nivada-grenchen-100-years-stone-dials-introducing/" target="_blank" rel="noopener">Time+Tide: A Stony Centennial: Nivada Grenchen Adds More Dials To The Celebration</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Parmigiani Fleurier — L’Ondine Pocket Watch</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: Restored early-1900s minute repeater chronograph</li>
+            
+            <li>Case material: White gold</li>
+            <li>One-off pocket watch</li><li>Grand Feu enamel</li><li>Ondine hand-guilloché dial</li><li>Golden Ratio case design</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/a-vintage-heart-reborn-inside-the-one-off-parmigiani-fleurier-l-ondine-pocket-watch-chronograph-minute-repeater-introducing/" target="_blank" rel="noopener">Monochrome: Introducing – A Vintage Heart Reborn: Inside the One-Off Parmigiani Fleurier L’Ondine Pocket Watch</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Vacheron Constantin — Acanthus Leaves</div>
+        
+          <ul class="specs">
+            <li>Size: 47mm</li>
+            <li>Movement: Calibre 2755 GC15</li>
+            
+            <li>Case material: White gold</li>
+            <li>Double-sided</li><li>15 complications (astronomical, calendar, chiming)</li><li>Hand-engraved acanthus leaf case</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/a-double-sided-masterpiece-vacheron-constantin-unveils-the-unique-acanthus-leaves/" target="_blank" rel="noopener">Monochrome: Introducing – A Double-Sided Masterpiece, Vacheron Constantin Unveils the Unique Acanthus Leaves</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Filippo Loreti — Mr Bean Collection (Teddy, The Sartorial, The Driver)</div>
+        <p class="note">Official Mr Bean collaboration with Seiko movements; 38mm automatics and a 39mm mechaquartz chronograph.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/new-release-filippo-loreti-x-mr-bean-watches/" target="_blank" rel="noopener">aBlogtoWatch: New Release: Filippo Loreti X Mr. Bean Watches</a><a href="https://timeandtidewatches.com/filippo-loreti-mr-bean-introducing/" target="_blank" rel="noopener">Time+Tide: Mr Bean finally gets his timing right with three surprisingly wearable Filippo Loreti watches</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Mount West Watch Co — Summit</div>
+        <p class="note">39mm diver with Sellita SW200, 300m WR, and an inner 24-hour track via an hour-hand cutout.</p>
+        <div class="links">
+          <a href="https://wornandwound.com/review/review-the-mount-west-watch-co-summit/" target="_blank" rel="noopener">Worn &amp; Wound: Review: the Mount West Watch Co Summit</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Nivada Grenchen — Chronomaster (Stone Dials)</div>
+        <p class="note">Centenary stone-dial editions, 38mm, Landeron manual-wind, tool-free bezel, 100 pieces per variant.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/stone-dials-for-the-nivada-chronomaster-super-antarctic-100-years-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – Stone Dials for the Nivada Chronomaster &amp; Super Antarctic 100 Years</a><a href="https://timeandtidewatches.com/nivada-grenchen-100-years-stone-dials-introducing/" target="_blank" rel="noopener">Time+Tide: A Stony Centennial: Nivada Grenchen Adds More Dials To The Celebration</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Nivada Grenchen — Super Antarctic 100 Years (Stone Dials)</div>
+        <p class="note">La Joux-Perret G101 automatic, 68h power reserve, four stone options, 100 pieces each, from $1,680.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/stone-dials-for-the-nivada-chronomaster-super-antarctic-100-years-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – Stone Dials for the Nivada Chronomaster &amp; Super Antarctic 100 Years</a><a href="https://timeandtidewatches.com/nivada-grenchen-100-years-stone-dials-introducing/" target="_blank" rel="noopener">Time+Tide: A Stony Centennial: Nivada Grenchen Adds More Dials To The Celebration</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Unimatic — Modello 5</div>
+        <p class="note">TimeForArt auction highlight, quartz, handmade Luca Cavolini dial.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/timeforart" target="_blank" rel="noopener">Hodinkee: Auctions: Highlights From The TimeForArt 2026 Auction</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Alain Silberstein — Red Period subscription set</div>
+        <p class="note">Geneva haute-horology relaunch; Bauhaus-inspired trio limited to 40 sets at CHF 84,000.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/alain-silberstein-relaunch-collection-introducing/" target="_blank" rel="noopener">Time+Tide: Alain Silberstein celebrates 40 years with its entry into haute horology</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">David Candaux — DC7 Genesis Saturno</div>
+        <p class="note">Unique flying tourbillon with hand-painted mother-of-pearl dial by Saturno; ceramized titanium case, H70 caliber. Previously owned by Karl-Anthony Towns.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/david-candaux-dc7-genesis-saturno-auction/" target="_blank" rel="noopener">Fratello: It’s Now Or Never: The David Candaux DC7 Genesis Saturno Pièce Unique Comes Up For Auction</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Fleming — Series 1 Mark II Redwood</div>
+        <p class="note">RJ’s 2026 best-of pick in rose gold with refined 38.5mm proportions.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/rjs-best-watches-of-2026-featuring-piaget-chopard-fleming-rolex-and-more/" target="_blank" rel="noopener">Fratello: RJ’s Best Watches Of 2026: Featuring Piaget, Chopard, Fleming, Rolex, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">MB&amp;F — LM101 Gabriel Colliard</div>
+        <p class="note">24-piece series with hand-painted cloisonné enamel dials in macaw, monkey, and crocodile themes.</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/a-closer-look-mbf-lm101-gabriel-colliard-review/" target="_blank" rel="noopener">Revolution: A Closer Look: MB&amp;F LM101 Gabriel Colliard</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Parmigiani Fleurier — L’Ondine Pocket Watch</div>
+        <p class="note">One-off pocket watch for the 30th anniversary; restored early-1900s minute repeater chronograph, white gold case, Grand Feu enamel, Ondine guilloché.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/a-vintage-heart-reborn-inside-the-one-off-parmigiani-fleurier-l-ondine-pocket-watch-chronograph-minute-repeater-introducing/" target="_blank" rel="noopener">Monochrome: Introducing – A Vintage Heart Reborn: Inside the One-Off Parmigiani Fleurier L’Ondine Pocket Watch</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Simon Brette — Chronomètre Artisans</div>
+        <p class="note">TimeForArt auction highlight featuring an Anita Porchet dial.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/timeforart" target="_blank" rel="noopener">Hodinkee: Auctions: Highlights From The TimeForArt 2026 Auction</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Chopard</div>
+        <p class="models">Alpine Eagle</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/timeforart" target="_blank" rel="noopener">Hodinkee: Auctions: Highlights From The TimeForArt 2026 Auction</a><a href="https://www.fratellowatches.com/rjs-best-watches-of-2026-featuring-piaget-chopard-fleming-rolex-and-more/" target="_blank" rel="noopener">Fratello: RJ’s Best Watches Of 2026: Featuring Piaget, Chopard, Fleming, Rolex, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Movado</div>
+        <p class="models">Heritage Collection, Kingmatic</p>
+        <div class="links">
+          <a href="https://wornandwound.com/the-movado-heritage-gift-guide-to-surprise-the-horological-history-buff-in-your-life/" target="_blank" rel="noopener">Worn &amp; Wound: The Movado Heritage Gift Guide to Surprise the Horological History Buff in Your Life</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Perrelet</div>
+        <p class="models">Weekend Stone Dial</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/hands-on-with-perrelets-weekend-watches-with-eye-catching-stone-dials/" target="_blank" rel="noopener">aBlogtoWatch: Hands-On With Perrelet’s Weekend Watches With Eye-Catching Stone Dials</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Piaget</div>
+        <p class="models">Polo 79</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/rjs-best-watches-of-2026-featuring-piaget-chopard-fleming-rolex-and-more/" target="_blank" rel="noopener">Fratello: RJ’s Best Watches Of 2026: Featuring Piaget, Chopard, Fleming, Rolex, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Vacheron Constantin</div>
+        <p class="models">Acanthus Leaves</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/a-double-sided-masterpiece-vacheron-constantin-unveils-the-unique-acanthus-leaves/" target="_blank" rel="noopener">Monochrome: Introducing – A Double-Sided Masterpiece, Vacheron Constantin Unveils the Unique Acanthus Leaves</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
