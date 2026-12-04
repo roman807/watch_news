@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-04</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-04 17:12 CET · 22 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 22 new articles — 5 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 5 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 3 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 2 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 2 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, 2 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>, 2 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>, and 1 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>.
+      
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Zenith is restructuring and cutting production to pivot upmarket, launching a CHF 68,900 double-signed G.F.J. Calibre 135 with J.N. Shapiro.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/the-zenith-g-f-j-calibre-135-with-j-n-shapiro-a-double-signed-statement/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+        <li>
+          Vacheron Constantin reveals a unique 15-complication Les Cabinotiers piece with months of hand-engraved acanthus-leaf decoration.
+          
+            <span class="bullet-links"><a href="https://watchesbysjx.com/2026/12/vacheron-constantin-les-cabinotiers-grand-complication-acanthus-leaves.html" target="_blank" rel="noopener">SJX</a></span>
+          
+        </li>
+      
+        <li>
+          Vostra debuts the playful, translucent ALT-8080 digital watch as an affordable alternative to RZE&#39;s UTD line.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/introducing-the-vostra-alt-8080/" target="_blank" rel="noopener">Fratello</a><span class="sep">·</span><a href="https://www.ablogtowatch.com/hands-on-debut-vostra-alt-8080-watches-pair-rzes-digital-module-with-affordable-transparent-cases/" target="_blank" rel="noopener">aBlogtoWatch</a></span>
+          
+        </li>
+      
+        <li>
+          Architect-founded independent Neode launches the N01 and adds a Slate Grey edition, openly crediting suppliers including Voutilainen &amp; Cattin.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/neode-n01-succesfully-challenging-conventions/" target="_blank" rel="noopener">Fratello</a><span class="sep">·</span><a href="https://monochrome-watches.com/neode-n01-slate-grey-edition-permanent-collection-independent-watchmaking-introducing-price/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+        <li>
+          Fratello’s top dive watches of 2026 list is led by Panerai’s left-crown Marina Militare Destro and Omega’s Seamaster Spectre Edition.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/fratellos-top-5-dive-watches-of-2026/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          A privately owned 1978 Rolex Daytona “Big Red” ref. 6263…
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/hey-wait-theres-my-watch" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">Marteau &amp; Co. thematic auction debut</div>
+        <p class="note">Marteau &amp; Co., founded by industry veterans, is running curated thematic sales with a Makers Fee for independents; its first sale features 23 rare Patek Philippe models.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/marteau-patek-philippe-auction-friday-wind-down/" target="_blank" rel="noopener">Time+Tide: Small, thematic auctions could be the future</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">The Escapement indie watch show in Las Vegas</div>
+        <p class="note">WatchAnish and collectors have co-founded The Escapement, a new horological gathering in Las Vegas from February 5-7, 2027, featuring over 40 independent brands.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/interview-watchanish-on-the-escapement-las-vegas-new-watch-show-indie-watchmaking/" target="_blank" rel="noopener">Monochrome: Interview – WatchAnish on The Escapement: Bringing the World of Independent Watchmaking to Las Vegas</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Frederique Constant — Highlife</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Two new models celebrating Pro Padel League partnership</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/game-set-and-time-for-frederique-constant/" target="_blank" rel="noopener">Revolution: Game, set and time for Frederique Constant</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Holthinrichs — New Deco</div>
+        
+          <ul class="specs">
+            <li>Size: 38.5mm</li>
+            <li>Movement: Automatic, Sellita SW300</li>
+            
+            <li>Case material: Titanium</li>
+            <li>Art Nouveau case with Art Deco dial</li><li>Grand Cru and Paauw colorways</li><li>Limited to 40 pieces per colorway</li>
+            <li>Price: USD 8,900</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/holthinrichs-x-sartory-billard-new-deco-where-art-nouveau-meets-art-deco-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The Holthinrichs x Sartory-Billard New Deco, Where Art Nouveau Meets Art Deco</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Neode — N01</div>
+        
+          <ul class="specs">
+            <li>Size: 39.5mm</li>
+            
+            
+            <li>Case material: Titanium</li>
+            <li>Architect-designed case and caliber</li><li>Collaborations with Chronode, Voutilainen &amp; Cattin, and Les Cadraniers de Genève</li><li>First Edition sold out</li><li>Slate Grey version features 925 silver dial and 18k grey gold hands</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/neode-n01-succesfully-challenging-conventions/" target="_blank" rel="noopener">Fratello: Introducing: The Neode N01 — Successfully Challenging Conventions</a><a href="https://monochrome-watches.com/neode-n01-slate-grey-edition-permanent-collection-independent-watchmaking-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The Ultra-Sleek Neode N01 now available in Slate Grey</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Orient Star — M45 F8 Mechanical Moon Phase</div>
+        
+          <ul class="specs">
+            <li>Size: 39.5mm</li>
+            
+            
+            
+            <li>Limited edition of 140 pieces</li><li>Mother-of-pearl moonphase disc</li><li>Epson printing technology with metallic nanoparticles dial</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/scattered-clouds-introducing-the-orient-star-m45-f8-mechanical-moon-phase-hand-winding/" target="_blank" rel="noopener">Fratello: Scattered Clouds: Introducing The Orient Star M45 F8 Mechanical Moon Phase Hand Winding</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Vostra — ALT-8080</div>
+        
+          <ul class="specs">
+            <li>Size: 42mm</li>
+            <li>Movement: Digital, RZE-8080 module</li>
+            <li>Water resistance: 100m</li>
+            <li>Case material: Bio-based resin</li>
+            <li>FSTN display</li><li>Sapphire crystal</li><li>Mist, Smoke, and Purple colorways</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/introducing-the-vostra-alt-8080/" target="_blank" rel="noopener">Fratello: Introducing The Vostra ALT-8080: A Seriously Capable Digital Watch With A Playful Twist</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Zenith — G.F.J. Calibre 135</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: Calibre 135</li>
+            
+            <li>Case material: 18K rose gold</li>
+            <li>Double-signed with J.N. Shapiro</li><li>Limited edition of 25 pieces</li>
+            <li>Price: CHF 68,900</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/the-zenith-g-f-j-calibre-135-with-j-n-shapiro-a-double-signed-statement/" target="_blank" rel="noopener">Revolution: The Zenith G.F.J. Calibre 135 with J.N. Shapiro: A Double-Signed Statement</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Vostra — ALT-8080</div>
+        <p class="note">Translucent bio-resin digital watch, 42mm, 100m WR, playful sibling to RZE.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/introducing-the-vostra-alt-8080/" target="_blank" rel="noopener">Fratello: Introducing The Vostra ALT-8080: A Seriously Capable Digital Watch With A Playful Twist</a><a href="https://www.ablogtowatch.com/hands-on-debut-vostra-alt-8080-watches-pair-rzes-digital-module-with-affordable-transparent-cases/" target="_blank" rel="noopener">aBlogtoWatch: Hands-On Debut: Vostra ALT-8080 Watches Pair RZE’s Digital Module With Affordable Transparent Cases</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Xeric — Triptych II</div>
+        <p class="note">Wandering-hours dress watch, 39mm x 11mm, offered in seven colorways.</p>
+        <div class="links">
+          <a href="https://wornandwound.com/meet-the-maker-xeric-ceo-mitch-greenblatt-and-the-new-triptych-ii/" target="_blank" rel="noopener">Worn &amp; Wound: Meet the Maker: Xeric CEO Mitch Greenblatt and the New Triptych II</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Armin Strom — Tribute² Palladium</div>
+        <p class="note">Limited to 10 pieces; hand-engraved palladium-coated mainplate; CHF 27,000.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/hands-on-video-review-armin-strom-tribute-squared-palladium-independent-watchmaking-price-specs/" target="_blank" rel="noopener">Monochrome: First Look – Armin Strom Tribute² Palladium, The Best So Far? (Incl. Video)</a><a href="https://watchesbysjx.com/2026/12/armin-strom-tribute2-palladium.html" target="_blank" rel="noopener">SJX: Armin Strom Revs Its Motor with the Tribute² Palladium</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Holthinrichs — New Deco</div>
+        <p class="note">Collaboration with Sartory-Billard merging Art Nouveau and Art Deco; 38.5mm titanium.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/holthinrichs-x-sartory-billard-new-deco-where-art-nouveau-meets-art-deco-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The Holthinrichs x Sartory-Billard New Deco, Where Art Nouveau Meets Art Deco</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Neode — N01</div>
+        <p class="note">Architect-founded; collaborates with Chronode and Voutilainen &amp; Cattin; credits suppliers transparently.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/neode-n01-succesfully-challenging-conventions/" target="_blank" rel="noopener">Fratello: Introducing: The Neode N01 — Successfully Challenging Conventions</a><a href="https://monochrome-watches.com/neode-n01-slate-grey-edition-permanent-collection-independent-watchmaking-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The Ultra-Sleek Neode N01 now available in Slate Grey</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Frederique Constant</div>
+        <p class="models">Highlife</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/game-set-and-time-for-frederique-constant/" target="_blank" rel="noopener">Revolution: Game, set and time for Frederique Constant</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Grand Seiko</div>
+        <p class="models">SLGB013, SLGB015</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/grand-seiko-slgb013-and-slgb015-lake-suwa-u-f-a-watches/" target="_blank" rel="noopener">Fratello: Hands-On: The Grand Seiko Spring Drive U.F.A. “Lake Suwa” SLGB013 And SLGB015</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hublot</div>
+        <p class="models">Tributo collection</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/vol-17-magazine-hublot" target="_blank" rel="noopener">Hodinkee: Photo Report: Volume 17, A Night Out In New York</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Omega</div>
+        <p class="models">Seamaster Diver 300M Spectre Edition</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratellos-top-5-dive-watches-of-2026/" target="_blank" rel="noopener">Fratello: Fratello’s Top 5 Dive Watches Of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Orient Star</div>
+        <p class="models">M45 F8 Mechanical Moon Phase</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/scattered-clouds-introducing-the-orient-star-m45-f8-mechanical-moon-phase-hand-winding/" target="_blank" rel="noopener">Fratello: Scattered Clouds: Introducing The Orient Star M45 F8 Mechanical Moon Phase Hand Winding</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Panerai</div>
+        <p class="models">Submersible Marina Militare Destro PAM01757</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratellos-top-5-dive-watches-of-2026/" target="_blank" rel="noopener">Fratello: Fratello’s Top 5 Dive Watches Of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rado</div>
+        <p class="models">Captain Cook Discover collection</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/rado-captain-cook-discover-collection-high-tech-ceramic-automatic-review-price/" target="_blank" rel="noopener">Monochrome: First Look – The New Captain Cook Discover Collection, a Sleek Take on Rado’s Icon</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rolex</div>
+        <p class="models">Daytona ref. 6263 &#34;Big Red&#34;</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/hey-wait-theres-my-watch" target="_blank" rel="noopener">Hodinkee: Just Because: How My Vintage Rolex Daytona Ended Up On &#39;The Bear&#39;</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Vacheron Constantin</div>
+        <p class="models">Les Cabinotiers Grand Complication Acanthus Leaves</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/vacheron-constantin-les-cabinotiers-grand-complication-acanthus-leaves.html" target="_blank" rel="noopener">SJX: Vacheron Constantin’s Latest Grand Complication Is an Exercise in Engraving</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Zenith</div>
+        <p class="models">G.F.J. Calibre 135</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/the-zenith-g-f-j-calibre-135-with-j-n-shapiro-a-double-signed-statement/" target="_blank" rel="noopener">Revolution: The Zenith G.F.J. Calibre 135 with J.N. Shapiro: A Double-Signed Statement</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
