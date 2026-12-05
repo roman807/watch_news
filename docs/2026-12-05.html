@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-05</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-05 17:00 CET · 16 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 16 new articles — 3 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 3 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 2 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 2 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 2 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 2 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, and 2 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>.
+       No new articles from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>.
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Alain Silberstein Haute Horlogerie marks its 40th anniversary with a trilogy of grade-5-titanium watches spanning an Op Art dial, a retro jumper, and a secret tourbillon.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/alain-silberstein-40th-anniversary-set-four-decades-of-design-one-legacy/" target="_blank" rel="noopener">Revolution</a><span class="sep">·</span><a href="https://revolutionwatch.com/alain-silberstein-haute-horlogerie-launches-a-trilogy-of-watches-inspired-by-a-life-in-watchmaking/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+        <li>
+          Furlan Marri unveils the Community Design Lab watch, a 38mm concave-cased, sky-blue-dial model shaped by a three-round vote involving 15,000 enthusiasts.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/furlan-marri-community-design-lab/" target="_blank" rel="noopener">Fratello</a><span class="sep">·</span><a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          A. Lange &amp; Söhne’s Saxonia Annual Calendar returns in a compact 36mm case with an entirely new automatic movement.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/a-lange-sohne-saxonia-annual-calendar-36mm-review-price/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+        <li>
+          Parmigiani Fleurier and Armin Strom headline this week’s releases alongside Formex and Baltic.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          Bob’s Watches CEO Paul Altieri publishes a 368-page book, “Not For Sale,” documenting his 134 vintage Rolexes including a ref. 6236…
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/not-for-sale-inside-paul-altieris-134-watch-vintage-rolex-collection/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    <p class="empty">No business news today.</p>
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Alain Silberstein — Kawaii Retro-Jumper</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Grade 5 titanium</li>
+            <li>Only 40 sets worldwide</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/alain-silberstein-40th-anniversary-set-four-decades-of-design-one-legacy/" target="_blank" rel="noopener">Revolution: Alain Silberstein 40th Anniversary Set: Four Decades of Design, One Legacy</a><a href="https://revolutionwatch.com/alain-silberstein-haute-horlogerie-launches-a-trilogy-of-watches-inspired-by-a-life-in-watchmaking/" target="_blank" rel="noopener">Revolution: Alain Silberstein Haute Horlogerie launches a trilogy of watches inspired by a life in watchmaking</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Alain Silberstein — Pikto Secret Tourbillon</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: Tourbillon</li>
+            
+            <li>Case material: Grade 5 titanium</li>
+            <li>Secret tourbillon</li><li>Only 40 sets worldwide</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/alain-silberstein-40th-anniversary-set-four-decades-of-design-one-legacy/" target="_blank" rel="noopener">Revolution: Alain Silberstein 40th Anniversary Set: Four Decades of Design, One Legacy</a><a href="https://revolutionwatch.com/alain-silberstein-haute-horlogerie-launches-a-trilogy-of-watches-inspired-by-a-life-in-watchmaking/" target="_blank" rel="noopener">Revolution: Alain Silberstein Haute Horlogerie launches a trilogy of watches inspired by a life in watchmaking</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Alain Silberstein — Skirkel Arty</div>
+        
+          <ul class="specs">
+            <li>Size: 38mm</li>
+            <li>Movement: Automatic, customized AS12</li>
+            
+            <li>Case material: Grade 5 titanium</li>
+            <li>Op Art-inspired dial</li><li>Only 40 sets worldwide</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/alain-silberstein-40th-anniversary-set-four-decades-of-design-one-legacy/" target="_blank" rel="noopener">Revolution: Alain Silberstein 40th Anniversary Set: Four Decades of Design, One Legacy</a><a href="https://revolutionwatch.com/alain-silberstein-haute-horlogerie-launches-a-trilogy-of-watches-inspired-by-a-life-in-watchmaking/" target="_blank" rel="noopener">Revolution: Alain Silberstein Haute Horlogerie launches a trilogy of watches inspired by a life in watchmaking</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Armin Strom — Tribute² Palladium</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Palladium</li>
+            <li>Hand-engraved</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Baltic — Stepgraph chronograph collection</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Stone dial</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Formex — x Scottish Watches Essence 39</div>
+        
+          <ul class="specs">
+            <li>Size: 39mm</li>
+            
+            
+            
+            <li>Volcanic rock dial</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Furlan Marri — Community Design Lab watch</div>
+        
+          <ul class="specs">
+            <li>Size: 38mm</li>
+            
+            
+            <li>Case material: Stainless steel</li>
+            <li>Complex seven-part concave case</li><li>Sky-blue shot-blasted dial</li><li>Unique individual number for participants</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/furlan-marri-community-design-lab/" target="_blank" rel="noopener">Fratello: The Furlan Marri Community Design Lab Watch: How Can 15,000 People Be Wrong?</a><a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Parmigiani Fleurier — Pocket watch</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: 18k white gold</li>
+            <li>Unique pocket watch</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Anders &amp; Co — AC3 Lago</div>
+        <p class="note">Accessible dress watch pick</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/best-dress-watches/" target="_blank" rel="noopener">Time+Tide: 16 of the best dress watches making sure you won’t be underdressed in any occasion</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Baltic — Stepgraph chronograph collection</div>
+        <p class="note">New stone-dial chronograph</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Dennison — ALD Black Marble Gold</div>
+        <p class="note">Natural stone-dial dress watch</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/best-dress-watches/" target="_blank" rel="noopener">Time+Tide: 16 of the best dress watches making sure you won’t be underdressed in any occasion</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Formex — x Scottish Watches Essence 39</div>
+        <p class="note">Volcanic rock dial</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Furlan Marri — Community Design Lab watch</div>
+        <p class="note">Created via a three-round public voting process involving 15,000 enthusiasts; unique individual numbering for participants</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/furlan-marri-community-design-lab/" target="_blank" rel="noopener">Fratello: The Furlan Marri Community Design Lab Watch: How Can 15,000 People Be Wrong?</a><a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">UNIMATIC — Ghost Collection</div>
+        <p class="note">Collaboration with Massena LAB; limited to 200 pieces total across two colorways</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/unimatic-x-massena-lab-ghost-collection-blue-cerakote-tool-watch-hands-on/" target="_blank" rel="noopener">aBlogtoWatch: UNIMATIC x Massena LAB ‘Ghost Collection’ 36mm Blue Cerakote Tool Watch Hands-On</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Alain Silberstein — Kawaii Retro-Jumper</div>
+        <p class="note">Part of the 40th Anniversary trilogy; limited to 40 sets worldwide</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/alain-silberstein-40th-anniversary-set-four-decades-of-design-one-legacy/" target="_blank" rel="noopener">Revolution: Alain Silberstein 40th Anniversary Set: Four Decades of Design, One Legacy</a><a href="https://revolutionwatch.com/alain-silberstein-haute-horlogerie-launches-a-trilogy-of-watches-inspired-by-a-life-in-watchmaking/" target="_blank" rel="noopener">Revolution: Alain Silberstein Haute Horlogerie launches a trilogy of watches inspired by a life in watchmaking</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Alain Silberstein — Pikto Secret Tourbillon</div>
+        <p class="note">Secret tourbillon; part of the 40th Anniversary trilogy</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/alain-silberstein-40th-anniversary-set-four-decades-of-design-one-legacy/" target="_blank" rel="noopener">Revolution: Alain Silberstein 40th Anniversary Set: Four Decades of Design, One Legacy</a><a href="https://revolutionwatch.com/alain-silberstein-haute-horlogerie-launches-a-trilogy-of-watches-inspired-by-a-life-in-watchmaking/" target="_blank" rel="noopener">Revolution: Alain Silberstein Haute Horlogerie launches a trilogy of watches inspired by a life in watchmaking</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Alain Silberstein — Skirkel Arty</div>
+        <p class="note">38mm grade-5 titanium, Op Art-inspired dial</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/alain-silberstein-40th-anniversary-set-four-decades-of-design-one-legacy/" target="_blank" rel="noopener">Revolution: Alain Silberstein 40th Anniversary Set: Four Decades of Design, One Legacy</a><a href="https://revolutionwatch.com/alain-silberstein-haute-horlogerie-launches-a-trilogy-of-watches-inspired-by-a-life-in-watchmaking/" target="_blank" rel="noopener">Revolution: Alain Silberstein Haute Horlogerie launches a trilogy of watches inspired by a life in watchmaking</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Alain Silberstein — Various</div>
+        <p class="note">Career retrospective; pioneer of modern independent watchmaking</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/in-tribute-to-alain-silberstein-we-picked-our-favorite-watches-from-his-colorful-career" target="_blank" rel="noopener">Hodinkee: In Tribute To Alain Silberstein, We Picked Our Favorite Watches From His Colorful Career</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Armin Strom — Tribute² Palladium</div>
+        <p class="note">Hand-engraved</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Parmigiani Fleurier — Pocket watch</div>
+        <p class="note">Unique 18k white gold pocket watch</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/parmigiani-fluerier-formex-armin-strom-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Parmigiani Fleurier, Formex, Armin Strom, and more</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne</div>
+        <p class="models">Saxonia Annual Calendar</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/a-lange-sohne-saxonia-annual-calendar-36mm-review-price/" target="_blank" rel="noopener">Monochrome: Hands-on – A. Lange &amp; Söhne Saxonia Annual Calendar with Its New Reduced Diameter</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Chopard</div>
+        <p class="models">L&#39;Heure du Diamant, L.U.C XPS Prussian Blue</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/chopards-2026-holiday-season-watch-gift-guide-for-both-him-her/" target="_blank" rel="noopener">aBlogtoWatch: Chopard’s 2026 Holiday Season Watch Gift Guide For Both Him &amp; Her</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Girard-Perregaux</div>
+        <p class="models">Laureato</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/a-lanco-barracuda-a-girard-perregaux-laureato-a-zenith-automatic-and-a-longines-prototype" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: A Lanco Barracuda, A Girard Perregaux Laureato, A Zenith Automatic, And A Longines Prototype</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hamilton</div>
+        <p class="models">American Classic Cushion Mechanical</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/best-dress-watches/" target="_blank" rel="noopener">Time+Tide: 16 of the best dress watches making sure you won’t be underdressed in any occasion</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Lanco</div>
+        <p class="models">Barracuda</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/a-lanco-barracuda-a-girard-perregaux-laureato-a-zenith-automatic-and-a-longines-prototype" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: A Lanco Barracuda, A Girard Perregaux Laureato, A Zenith Automatic, And A Longines Prototype</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Longines</div>
+        <p class="models">Prototype</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/a-lanco-barracuda-a-girard-perregaux-laureato-a-zenith-automatic-and-a-longines-prototype" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: A Lanco Barracuda, A Girard Perregaux Laureato, A Zenith Automatic, And A Longines Prototype</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Movado</div>
+        <p class="models">Heritage 1917, Heritage collection, Kingmatic, Museum Classic, Tempo-Matic</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/which-modern-movado-collections-are-the-most-heritage-driven-video/" target="_blank" rel="noopener">Time+Tide: Which modern Movado collections are the most heritage-driven?</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rolex</div>
+        <p class="models">ref. 6236 Jean-Claude Killy, Various vintage</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/not-for-sale-inside-paul-altieris-134-watch-vintage-rolex-collection/" target="_blank" rel="noopener">Fratello: Not For Sale: Inside Paul Altieri’s 134-Watch Vintage Rolex Collection</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Zenith</div>
+        <p class="models">Automatic</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/a-lanco-barracuda-a-girard-perregaux-laureato-a-zenith-automatic-and-a-longines-prototype" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: A Lanco Barracuda, A Girard Perregaux Laureato, A Zenith Automatic, And A Longines Prototype</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
