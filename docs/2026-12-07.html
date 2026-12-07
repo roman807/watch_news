@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-07</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-07 17:08 CET · 14 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 14 new articles — 4 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, 2 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 2 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 2 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 1 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 1 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>, 1 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, and 1 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>.
+      
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          A. Lange &amp; Söhne&#39;s new platinum Odysseus draws coverage across five outlets for its rhodium dial and new micro-adjust clasp.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/a-lange-and-sohne-odysseus-platinum" target="_blank" rel="noopener">Hodinkee</a><span class="sep">·</span><a href="https://monochrome-watches.com/2026-a-lange-sohne-odysseus-platinum-limited-edition-new-micro-adjustment-clasp-review-price/" target="_blank" rel="noopener">Monochrome</a><span class="sep">·</span><a href="https://watchesbysjx.com/2026/12/lange-sohne-odysseus-platinum.html" target="_blank" rel="noopener">SJX</a></span>
+          
+        </li>
+      
+        <li>
+          Chopard introduces the limited Classic Tour Auto Chronograph 2027 and a diamond-set Alpine Eagle Flying Tourbillon.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/introducing-chopard-mille-miglia-classic-chronograph-tour-auto-2027-specs-review-price/" target="_blank" rel="noopener">Monochrome</a><span class="sep">·</span><a href="https://www.fratellowatches.com/hands-on-with-the-chopard-alpine-eagle-41-xp-flying-tourbillon/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Revolution covers Vacheron Constantin&#39;s grand complication, Alain Silberstein&#39;s anniversary trio, and Parmigiani Fleurier&#39;s L&#39;Ondine pocket watch.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/last-week-in-watches-vacheron-constantins-engraved-grand-complication-silbersteins-anniversary-trio/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+        <li>
+          Hodinkee publishes Roger W. Smith&#39;s memoir &#39;The Pursuit of Time.&#39;
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/a-new-book-from-roger-w-smith-published-by-us-at-hodinkee" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Time+Tide tours Armin Strom&#39;s fully integrated manufacture.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/armin-strom-manufacture-tour-video/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    <p class="empty">No business news today.</p>
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne — Odysseus Platinum</div>
+        
+          <ul class="specs">
+            <li>Size: 40.5mm</li>
+            <li>Movement: Automatic, Cal. L155.1 DATOMATIC</li>
+            <li>Water resistance: 120m</li>
+            <li>Case material: 950 platinum</li>
+            <li>Limited to 250 pieces</li><li>New micro-adjustment deployant clasp</li><li>Rhodium-treated dial</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/a-lange-and-sohne-odysseus-platinum" target="_blank" rel="noopener">Hodinkee: Introducing: The A. Lange &amp; Söhne Odysseus Platinum</a><a href="https://www.fratellowatches.com/introducing-the-new-a-lange-sohne-odysseus-in-platinum/" target="_blank" rel="noopener">Fratello: Introducing: The New A. Lange &amp; Söhne Odysseus In Platinum</a><a href="https://revolutionwatch.com/a-closer-look-a-lange-sohne-odysseus-platinum-limited-edition/" target="_blank" rel="noopener">Revolution: A Closer Look: A. Lange &amp; Söhne Odysseus Platinum Limited Edition</a><a href="https://monochrome-watches.com/2026-a-lange-sohne-odysseus-platinum-limited-edition-new-micro-adjustment-clasp-review-price/" target="_blank" rel="noopener">Monochrome: First Look – The A. Lange &amp; Söhne Odysseus now in Platinum</a><a href="https://watchesbysjx.com/2026/12/lange-sohne-odysseus-platinum.html" target="_blank" rel="noopener">SJX: A. Lange &amp; Söhne’s Platinum Odysseus is Low-Key Luxe</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Chopard — Classic Chronograph Tour Auto 2027</div>
+        
+          <ul class="specs">
+            <li>Size: 40.5mm</li>
+            <li>Movement: Automatic, COSC-certified</li>
+            
+            <li>Case material: Lucent Steel</li>
+            <li>Limited to 100 pieces</li><li>France-exclusive</li><li>Beige dial with blue subdials</li><li>Tyre-patterned blue rubber strap</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/introducing-chopard-mille-miglia-classic-chronograph-tour-auto-2027-specs-review-price/" target="_blank" rel="noopener">Monochrome: Introducing – The New Chopard Classic Tour Auto Chronograph 2027</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    <p class="empty">No microbrand articles today.</p>
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Alain Silberstein — 40th Anniversary Trio</div>
+        <p class="note">Limited set of three titanium watches priced at CHF 84,000</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-vacheron-constantins-engraved-grand-complication-silbersteins-anniversary-trio/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Vacheron Constantin’s Engraved Grand Complication, Silberstein’s Anniversary Trio</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Armin Strom</div>
+        <p class="note">Fully integrated manufacture profile</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/armin-strom-manufacture-tour-video/" target="_blank" rel="noopener">Time+Tide: A look inside Armin Strom, a truly integrated watchmaker</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Parmigiani Fleurier — L&#39;Ondine</div>
+        <p class="note">Unique anniversary pocket watch with a vintage Vallée de Joux caliber</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-vacheron-constantins-engraved-grand-complication-silbersteins-anniversary-trio/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Vacheron Constantin’s Engraved Grand Complication, Silberstein’s Anniversary Trio</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Roger W. Smith</div>
+        <p class="note">New memoir &#39;The Pursuit of Time&#39; published by Hodinkee</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/a-new-book-from-roger-w-smith-published-by-us-at-hodinkee" target="_blank" rel="noopener">Hodinkee: Introducing: &#34;The Pursuit Of Time,&#34; A New Book From Roger W. Smith OBE, Published By Hodinkee</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne</div>
+        <p class="models">Odysseus Platinum</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/a-lange-and-sohne-odysseus-platinum" target="_blank" rel="noopener">Hodinkee: Introducing: The A. Lange &amp; Söhne Odysseus Platinum</a><a href="https://www.fratellowatches.com/introducing-the-new-a-lange-sohne-odysseus-in-platinum/" target="_blank" rel="noopener">Fratello: Introducing: The New A. Lange &amp; Söhne Odysseus In Platinum</a><a href="https://revolutionwatch.com/a-closer-look-a-lange-sohne-odysseus-platinum-limited-edition/" target="_blank" rel="noopener">Revolution: A Closer Look: A. Lange &amp; Söhne Odysseus Platinum Limited Edition</a><a href="https://monochrome-watches.com/2026-a-lange-sohne-odysseus-platinum-limited-edition-new-micro-adjustment-clasp-review-price/" target="_blank" rel="noopener">Monochrome: First Look – The A. Lange &amp; Söhne Odysseus now in Platinum</a><a href="https://watchesbysjx.com/2026/12/lange-sohne-odysseus-platinum.html" target="_blank" rel="noopener">SJX: A. Lange &amp; Söhne’s Platinum Odysseus is Low-Key Luxe</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Blancpain</div>
+        <p class="models">Lady B</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/revolution-and-blancpain-a-celebration-of-watchmaking-in-new-york/" target="_blank" rel="noopener">Revolution: Revolution and Blancpain: A Celebration of Watchmaking in New York</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Chopard</div>
+        <p class="models">Alpine Eagle 41 XP Flying Tourbillon, Classic Tour Auto Chronograph 2027</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/hands-on-with-the-chopard-alpine-eagle-41-xp-flying-tourbillon/" target="_blank" rel="noopener">Fratello: Hands-On With The Lucent Steel Chopard Alpine Eagle 41 XP Flying Tourbillon With Diamonds</a><a href="https://monochrome-watches.com/introducing-chopard-mille-miglia-classic-chronograph-tour-auto-2027-specs-review-price/" target="_blank" rel="noopener">Monochrome: Introducing – The New Chopard Classic Tour Auto Chronograph 2027</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Omega</div>
+        <p class="models">Seamaster 600 Ploprof</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/time-machines-the-beauty-of-brute-force-with-the-circa-1974-omega-seamaster-600-ploprof-watch/" target="_blank" rel="noopener">aBlogtoWatch: Time Machines: The Beauty Of Brute Force With The Circa 1974 Omega Seamaster 600 Ploprof Watch</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Vacheron Constantin</div>
+        <p class="models">Les Cabinotiers Grand Complication</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/last-week-in-watches-vacheron-constantins-engraved-grand-complication-silbersteins-anniversary-trio/" target="_blank" rel="noopener">Revolution: Last Week in Watches: Vacheron Constantin’s Engraved Grand Complication, Silberstein’s Anniversary Trio</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
