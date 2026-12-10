@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-10</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-10 17:18 CET · 24 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 24 new articles — 5 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 4 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 3 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 3 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 3 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 2 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, 2 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>, and 2 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>.
+      
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Brew Watch Co.’s 10th-anniversary Metric Automatic earns triple coverage with its bold teal-and-magenta Miami Vice dial.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/brew-metric-10th-anniversary" target="_blank" rel="noopener">Hodinkee</a><span class="sep">·</span><a href="https://www.fratellowatches.com/poolside-in-december-introducing-the-brew-metric-automatic-10th-anniversary/" target="_blank" rel="noopener">Fratello</a><span class="sep">·</span><a href="https://timeandtidewatches.com/brew-celebrates-its-10th-anniversary-with-a-pop-of-vice-city-colour/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          Greubel Forsey unveils a titanium Nano Foudroyante priced at CHF 490,000, showcasing its “10th Fundamental Invention.”
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/greubel-forseys-innovative-nano-foudroyante-now-in-titanium" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Dennison and Worn &amp; Wound debut the Experimental Series, a trio of limited-edition ALD Dual Time watches with unconventional dial treatments.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/dennison-x-worn-and-wound-experimental-series" target="_blank" rel="noopener">Hodinkee</a><span class="sep">·</span><a href="https://windupwatchshop.com/pages/introducing-the-dennison-x-worn-wound-experimental-series#new_tab" target="_blank" rel="noopener">Worn &amp; Wound</a></span>
+          
+        </li>
+      
+        <li>
+          Rolex marks the Day-Date’s 70th anniversary with new references in Jubilee Gold.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/a-day-to-remember/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+        <li>
+          A. Lange &amp; Söhne introduces its first platinum Odysseus, a limited edition of 250 pieces.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/a-lange-sohne-odysseus-platinum-introducing/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">The Escapement watch fair Las Vegas</div>
+        <p class="note">A new collector-led watch fair called The Escapement will debut in Las Vegas from February 5–7, 2027, at the T-Mobile Arena, featuring exhibitors from major houses and independents alongside workshops and celebrity appearances.</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/the-escapement-watch-fair-las-vegas.html" target="_blank" rel="noopener">SJX: Collector-Led Watch Fair “The Escapement” Lands in Las Vegas</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Louis Vuitton Watch Prize third edition</div>
+        <p class="note">Louis Vuitton has opened applications for the third Watch Prize for Independent Creatives, offering the winner €150,000 and mentorship; applications close April 27, 2027, winner announced March 2028.</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/louis-vuitton-watch-prize-independent-creatives-2027.html" target="_blank" rel="noopener">SJX: The Louis Vuitton Watch Prize Returns for Third Edition</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne — Odysseus</div>
+        
+          <ul class="specs">
+            <li>Size: 40.5mm</li>
+            
+            <li>Water resistance: 120m</li>
+            <li>Case material: 950 platinum</li>
+            <li>Limited to 250 pieces</li><li>Redesigned rubber strap</li><li>Platinum deployant clasp with on-the-fly micro-adjustment</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/a-lange-sohne-odysseus-platinum-introducing/" target="_blank" rel="noopener">Time+Tide: A. Lange &amp; Söhne’s platinum Odysseus might just be the ultimate stealth wealth sports watch</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Arken — Parabellum</div>
+        
+          <ul class="specs">
+            <li>Size: 40mm</li>
+            
+            
+            <li>Case material: Grade 4 titanium</li>
+            <li>Grade 4 titanium case</li><li>Discreet GMT hand</li><li>Date window integrated into 6 o&#39;clock marker</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://wornandwound.com/introducing-the-arken-parabellum/" target="_blank" rel="noopener">Worn &amp; Wound: Introducing the Arken Parabellum</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Brew Watch Co. — Metric Automatic 10th Anniversary</div>
+        
+          <ul class="specs">
+            <li>Size: 36mm</li>
+            <li>Movement: Automatic, Miyota 8215</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>Limited to 500 individually numbered pieces</li><li>Miami Vice teal sunray dial with magenta accents</li>
+            <li>Price: $525</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/brew-metric-10th-anniversary" target="_blank" rel="noopener">Hodinkee: Introducing: Brew Metric 10th Anniversary (Live Pics)</a><a href="https://www.fratellowatches.com/poolside-in-december-introducing-the-brew-metric-automatic-10th-anniversary/" target="_blank" rel="noopener">Fratello: Poolside In December: Introducing The Brew Metric Automatic 10th Anniversary</a><a href="https://timeandtidewatches.com/brew-celebrates-its-10th-anniversary-with-a-pop-of-vice-city-colour/" target="_blank" rel="noopener">Time+Tide: Brew celebrates its 10th anniversary with a pop of Vice City colour</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Carl Suchy &amp; Söhne — Waltz 39</div>
+        
+          <ul class="specs">
+            <li>Size: 39mm</li>
+            <li>Movement: Automatic, CSS-V1 micro-rotor</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>Split-engraved dial</li><li>6 o&#39;clock running seconds disk</li><li>Five colorways including Deep Danube and Nocturne</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/new-release-carl-suchy-sohne-waltz-39-watches/" target="_blank" rel="noopener">aBlogtoWatch: New Release: Carl Suchy &amp; Söhne Waltz 39 Watches</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Czapek — Antarctique Mount Erebus Aurum</div>
+        
+          <ul class="specs">
+            <li>Size: 40.5mm</li>
+            
+            
+            <li>Case material: 18k rose gold</li>
+            <li>Solid gold dial</li><li>Final use of lamé technique</li><li>Limited to 10 pieces</li><li>No date window</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/first-look-review-czapek-geneve-antarctique-mount-erebus-aurum-lame-dial-specs-price-pics/" target="_blank" rel="noopener">Monochrome: First Look – Czapek Bids Farewell to Lamé Dials with the Solid Gold Antarctique Mount Erebus “Aurum”</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Dennison — ALD Dual Time (Experimental Series)</div>
+        
+          <ul class="specs">
+            <li>Size: 37mm x 35.6mm</li>
+            <li>Movement: Dual Ronda quartz</li>
+            
+            
+            <li>Slim 6.1mm profile</li><li>Dual time complication</li><li>Limited to 50 pieces per dial variant</li>
+            <li>Price: $950</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/dennison-x-worn-and-wound-experimental-series" target="_blank" rel="noopener">Hodinkee: Introducing: Dennison x Worn &amp; Wound Experimental Series</a><a href="https://windupwatchshop.com/pages/introducing-the-dennison-x-worn-wound-experimental-series#new_tab" target="_blank" rel="noopener">Worn &amp; Wound: Introducing the Dennison x Worn &amp; Wound Experimental Series</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Greubel Forsey — Nano Foudroyante</div>
+        
+          <ul class="specs">
+            <li>Size: 37.9mm</li>
+            
+            
+            <li>Case material: Titanium</li>
+            <li>10th Fundamental Invention foudroyante mechanism</li><li>Expected production of roughly ten to twelve pieces per year</li><li>Monochromatic aesthetic</li>
+            <li>Price: CHF 490,000</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/greubel-forseys-innovative-nano-foudroyante-now-in-titanium" target="_blank" rel="noopener">Hodinkee: Introducing: Greubel Forsey’s Innovative Nano Foudroyante, Now In Titanium</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Hublot — MP-14 Origin Pièce Unique</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: Automatic central flying tourbillon</li>
+            
+            <li>Case material: 18k yellow gold</li>
+            <li>Pièce unique</li><li>High-jewelry makeover</li><li>Baguette diamonds</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/hublot-mp-14-jeff-koons-origin-piece-unique" target="_blank" rel="noopener">Hodinkee: Introducing: Hublot And Jeff Koons Team Up Again For The MP-14 Origin Pièce Unique</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Maen — Grand Tonneau Jump Hour</div>
+        
+          <ul class="specs">
+            <li>Size: 34mm wide, 9.7mm thick</li>
+            <li>Movement: Automatic, ST1721</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>Jump hour complication</li><li>Four colorways</li><li>Now part of permanent collection</li>
+            <li>Price: $798</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/maen-grand-tonneau-jump-hour-hands-on/" target="_blank" rel="noopener">Time+Tide: The Maen Jump Hour is now part of the permanent collection – and available in the T+T Shop</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Rolex — Day-Date</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Jubilee Gold</li>
+            <li>70th anniversary release</li><li>Debut of Jubilee Gold alloy</li><li>Two new references</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/a-day-to-remember/" target="_blank" rel="noopener">Revolution: A Day to Remember</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Tissot — PRX Powermatic 80 Blue Gradient</div>
+        
+          <ul class="specs">
+            <li>Size: 40mm</li>
+            <li>Movement: Automatic, Powermatic 80</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>Blue gradient waffle dial</li><li>US-exclusive release</li><li>80-hour power reserve</li>
+            <li>Price: $850</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/first-look-tissot-prx-powermatic-80-blue-gradient-us-only-dial-value-proposition-specs-price-review/" target="_blank" rel="noopener">Monochrome: First Look – The Tissot PRX Powermatic 80 Gets a Blue Gradient Dial, but Only in the US</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Vacheron Constantin — Overseas Perpetual Calendar Ultra-Thin Skeleton</div>
+        
+          <ul class="specs">
+            <li>Size: 41.5mm x 8.1mm</li>
+            
+            
+            <li>Case material: 18K 5N pink gold</li>
+            <li>Skeleton dial</li><li>Poinçon de Genève certified</li><li>Green dial accents</li><li>Ultra-thin 8.1mm profile</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/pink-gold-and-green-vacheron-constantin-overseas-perpetual-calendar-ultra-thin-skeleton/" target="_blank" rel="noopener">Fratello: The Vacheron Constantin Overseas Perpetual Calendar Ultra-Thin Skeleton Goes Pink Gold And Green</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Arken — Parabellum</div>
+        <p class="note">40mm GMT crafted from Grade 4 titanium with a textured gray dial and date integrated into the 6 o’clock marker.</p>
+        <div class="links">
+          <a href="https://wornandwound.com/introducing-the-arken-parabellum/" target="_blank" rel="noopener">Worn &amp; Wound: Introducing the Arken Parabellum</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Brew Watch Co. — Metric Automatic 10th Anniversary</div>
+        <p class="note">Bold teal sunray “Miami Vice” dial with magenta accents; limited to 500 individually numbered pieces.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/brew-metric-10th-anniversary" target="_blank" rel="noopener">Hodinkee: Introducing: Brew Metric 10th Anniversary (Live Pics)</a><a href="https://www.fratellowatches.com/poolside-in-december-introducing-the-brew-metric-automatic-10th-anniversary/" target="_blank" rel="noopener">Fratello: Poolside In December: Introducing The Brew Metric Automatic 10th Anniversary</a><a href="https://timeandtidewatches.com/brew-celebrates-its-10th-anniversary-with-a-pop-of-vice-city-colour/" target="_blank" rel="noopener">Time+Tide: Brew celebrates its 10th anniversary with a pop of Vice City colour</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Circula — Kontur</div>
+        <p class="note">Retro 1970s dress/tool hybrid with faceted grade 2 titanium case, scratch-resistant coating, and 100m water resistance.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/hands-on-debut-circula-kontur-combines-retro-dress-watch-styling-with-a-tool-oriented-identity/" target="_blank" rel="noopener">aBlogtoWatch: Hands-On Debut: Circula Kontur Combines Retro Dress Watch Styling With A Tool-Oriented Identity</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Dennison — ALD Dual Time</div>
+        <p class="note">Worn &amp; Wound collaboration offering three limited dial treatments—crystallized titanium, green marble/zen-pattern, and terracotta red—each limited to 50 pieces.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/dennison-x-worn-and-wound-experimental-series" target="_blank" rel="noopener">Hodinkee: Introducing: Dennison x Worn &amp; Wound Experimental Series</a><a href="https://windupwatchshop.com/pages/introducing-the-dennison-x-worn-wound-experimental-series#new_tab" target="_blank" rel="noopener">Worn &amp; Wound: Introducing the Dennison x Worn &amp; Wound Experimental Series</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">DUG Glashütte — Purist Typ 2 California</div>
+        <p class="note">Grained black California dial in a 40mm steel case; high-quality Glashütte finishing below EUR 1,500.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/hands-on-review-dug-glashutte-purist-typ-2-california-dial-calibre-dug-400-sellita-sw400-specs-price/" target="_blank" rel="noopener">Monochrome: Hands-on – The DUG Glashütte Purist Typ 2 California Makes A Statement Beyond Its Dial</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Formex — Reef 39.5mm</div>
+        <p class="note">Forged-carbon variant highlighted in Fratello’s best watches of 2026.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/mikes-best-watches-of-2026-featuring-ming-synchron-formex-and-more/" target="_blank" rel="noopener">Fratello: Mike’s Best Watches Of 2026: Featuring Ming, Synchron, Formex, And Armin Strom</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Maen — Grand Tonneau Jump Hour</div>
+        <p class="note">Added to the permanent collection in four colorways; 34mm stainless steel case powered by the ST1721 automatic.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/maen-grand-tonneau-jump-hour-hands-on/" target="_blank" rel="noopener">Time+Tide: The Maen Jump Hour is now part of the permanent collection – and available in the T+T Shop</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Synchron — Ti300M Poseidon Deep Black</div>
+        <p class="note">Lightweight Grade 5 titanium diver highlighted in Fratello’s best watches of 2026.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/mikes-best-watches-of-2026-featuring-ming-synchron-formex-and-more/" target="_blank" rel="noopener">Fratello: Mike’s Best Watches Of 2026: Featuring Ming, Synchron, Formex, And Armin Strom</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Czapek — Antarctique Mount Erebus Aurum</div>
+        <p class="note">40.5mm solid 18k rose gold with matching solid gold dial; marks the final use of the artisanal lamé technique. Limited to 10 pieces.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/first-look-review-czapek-geneve-antarctique-mount-erebus-aurum-lame-dial-specs-price-pics/" target="_blank" rel="noopener">Monochrome: First Look – Czapek Bids Farewell to Lamé Dials with the Solid Gold Antarctique Mount Erebus “Aurum”</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Greubel Forsey — Nano Foudroyante</div>
+        <p class="note">Titanium case showcasing the “10th Fundamental Invention” foudroyante; priced at CHF 490,000 with roughly 10-12 pieces produced per year.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/greubel-forseys-innovative-nano-foudroyante-now-in-titanium" target="_blank" rel="noopener">Hodinkee: Introducing: Greubel Forsey’s Innovative Nano Foudroyante, Now In Titanium</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Ming — 57.05 Comet</div>
+        <p class="note">Limited edition featured in Fratello’s best watches of 2026; unique DST bezel and layered blue dial.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/mikes-best-watches-of-2026-featuring-ming-synchron-formex-and-more/" target="_blank" rel="noopener">Fratello: Mike’s Best Watches Of 2026: Featuring Ming, Synchron, Formex, And Armin Strom</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rémy Cools — Chronomètre d&#39;Atelier</div>
+        <p class="note">Classical three-hand watch limited to 100 pieces in platinum, yellow gold, or rose gold around €70,000.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/remy-cools-montre-datelier" target="_blank" rel="noopener">Hodinkee: Hands-On: Rémy Cools&#39; Chronomètre d&#39;Atelier</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne</div>
+        <p class="models">Odysseus</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/a-lange-sohne-odysseus-platinum-introducing/" target="_blank" rel="noopener">Time+Tide: A. Lange &amp; Söhne’s platinum Odysseus might just be the ultimate stealth wealth sports watch</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Carl Suchy &amp; Söhne</div>
+        <p class="models">Waltz 39</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/new-release-carl-suchy-sohne-waltz-39-watches/" target="_blank" rel="noopener">aBlogtoWatch: New Release: Carl Suchy &amp; Söhne Waltz 39 Watches</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Casio</div>
+        <p class="models">GMW-B5000, MR-G</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/into-the-blue-g-shocks-sapphire-revolution/" target="_blank" rel="noopener">Revolution: Into the Blue: G-SHOCK’s Sapphire Revolution</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hublot</div>
+        <p class="models">MP-14 Origin Pièce Unique</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/hublot-mp-14-jeff-koons-origin-piece-unique" target="_blank" rel="noopener">Hodinkee: Introducing: Hublot And Jeff Koons Team Up Again For The MP-14 Origin Pièce Unique</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rolex</div>
+        <p class="models">Day-Date</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/a-day-to-remember/" target="_blank" rel="noopener">Revolution: A Day to Remember</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Tissot</div>
+        <p class="models">PRX Powermatic 80 Blue Gradient</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/first-look-tissot-prx-powermatic-80-blue-gradient-us-only-dial-value-proposition-specs-price-review/" target="_blank" rel="noopener">Monochrome: First Look – The Tissot PRX Powermatic 80 Gets a Blue Gradient Dial, but Only in the US</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Vacheron Constantin</div>
+        <p class="models">Overseas Perpetual Calendar Ultra-Thin Skeleton</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/pink-gold-and-green-vacheron-constantin-overseas-perpetual-calendar-ultra-thin-skeleton/" target="_blank" rel="noopener">Fratello: The Vacheron Constantin Overseas Perpetual Calendar Ultra-Thin Skeleton Goes Pink Gold And Green</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Victorinox</div>
+        <p class="models">Maverick Quartz</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/hands-on-victorinox-maverick-quartz-is-a-versatile-everyday-sports-watch/" target="_blank" rel="noopener">aBlogtoWatch: Hands-On: Victorinox Maverick Quartz Is A Versatile Everyday Sports Watch</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
