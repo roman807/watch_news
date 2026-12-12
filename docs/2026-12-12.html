@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-12</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-12 17:01 CET · 16 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 16 new articles — 4 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 3 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 2 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 2 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 2 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, 2 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, and 1 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>.
+       No new articles from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>.
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Van Cleef &amp; Arpels draws dual coverage for its Poetic Complications, highlighting the hidden engineering behind its artistic dials.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/behind-the-poetic-complications-at-les-ateliers-horlogers-van-cleef-and-arpels" target="_blank" rel="noopener">Hodinkee</a><span class="sep">·</span><a href="https://www.fratellowatches.com/interview-van-cleef-arpels-rainer-bernard/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Autodromo launches its first Swiss Made watch, the 39mm Barchetta dress watch, priced from $1,900.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/autodromo-barchetta" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Vacheron Constantin, Czapek, A. Lange &amp; Söhne, Greubel Forsey, and MING headline a busy week of new releases.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          Minerva relaunches as a standalone manufacture with the crownless, M15.08-powered Crownless.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/laurent-lecamp/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+        <li>
+          Bell &amp; Ross expands its Astro collection across the BR-03, BR-05, and BR-X5 lines with celestial-themed dials.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/bell-ross-puts-space-on-the-dial/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">Watch industry collector culture</div>
+        <p class="note">Fratello argues the watch industry prioritizes collectors over enthusiasts to drive recurring revenue and brand loyalty, citing Chrono24 data showing 1.3 million users own 3.7 million watches.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/the-watch-industry-wants-you-to-be-a-collector/" target="_blank" rel="noopener">Fratello: The Watch Industry Wants You To Be A Collector, But Who Do You Want To Be?</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">WatchLink peer-to-peer marketplace</div>
+        <p class="note">Ariel Adams interviews Daniel Cheek about WatchLink, a community-driven peer-to-peer marketplace aiming to lower secondary-market fees and emphasize human trust over traditional dealer models.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/the-superlative-podcast-rethinking-the-traditional-watch-marketplace-with-daniel-cheek-of-watchlink/" target="_blank" rel="noopener">aBlogtoWatch: The SUPERLATIVE Podcast: Rethinking The Traditional Watch Marketplace With Daniel Cheek of WatchLink</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne — Odysseus</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Platinum</li>
+            <li>First platinum Odysseus</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Autodromo — Barchetta</div>
+        
+          <ul class="specs">
+            <li>Size: 39mm</li>
+            <li>Movement: Automatic, Sellita SW200</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>1950s Italian sports racing car and vintage dashboard inspiration</li><li>First Swiss Made offering</li><li>Available with solid color or aventurine dials</li>
+            <li>Price: From $1,900</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/autodromo-barchetta" target="_blank" rel="noopener">Hodinkee: Introducing: Autodromo Barchetta</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Bell &amp; Ross — BR-03 Astro</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Celestial bodies as hour and minute indicators</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/bell-ross-puts-space-on-the-dial/" target="_blank" rel="noopener">Revolution: Bell &amp; Ross Puts Space on the Dial</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Bell &amp; Ross — BR-05 Blue Diamond Eagle</div>
+        
+          <ul class="specs">
+            <li>Size: 36mm</li>
+            
+            
+            
+            <li>Blue aventurine dial</li><li>Diamond-set Aquila constellation</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/bell-ross-puts-space-on-the-dial/" target="_blank" rel="noopener">Revolution: Bell &amp; Ross Puts Space on the Dial</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Czapek — Antarctique Mount Erebus Aurum</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Rose gold</li>
+            <li>Integrated bracelet</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Greubel Forsey — Nano Foudroyante</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Titanium</li>
+            
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">House of Wunder — Amplifier</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Debut release from industry veteran Michael Wunderman</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/introducing-house-of-wunder-refine-your-wild-with-the-amplifier-watch/" target="_blank" rel="noopener">aBlogtoWatch: Introducing House Of Wunder: Refine Your Wild With The Amplifier Watch</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Minerva — Crownless</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: M15.08</li>
+            
+            
+            <li>Crownless design</li><li>1950s-inspired aesthetics</li><li>Fluted bezel</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/laurent-lecamp/" target="_blank" rel="noopener">Revolution: Laurent Lecamp</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">MING — 37.JA series</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Dials printed on archival washi paper</li><li>Collaboration with artist Jason Anderson</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Vacheron Constantin — Overseas Perpetual Calendar Ultra-Thin Skeleton</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Pink gold</li>
+            <li>Perpetual calendar</li><li>Ultra-thin</li><li>Skeletonized</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Autodromo — Barchetta</div>
+        <p class="note">First Swiss Made model; 1950s Italian motoring inspiration.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/autodromo-barchetta" target="_blank" rel="noopener">Hodinkee: Introducing: Autodromo Barchetta</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">MING — 37.JA series</div>
+        <p class="note">Artist collaboration with Jason Anderson; archival washi-paper dials.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Czapek — Antarctique Mount Erebus Aurum</div>
+        <p class="note">Rose gold integrated-bracelet release.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Greubel Forsey — Nano Foudroyante</div>
+        <p class="note">New titanium case execution.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne</div>
+        <p class="models">1815 Rattrapante Perpetual Calendar, Datograph, Odysseus, Triple Split</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/all-roads-lead-to-lange" target="_blank" rel="noopener">Hodinkee: In Partnership - All Roads Lead to Lange</a><a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Aquastar</div>
+        <p class="models">Benthos 500</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/an-aquastar-benthos-500-a-corum-buckingham-an-audemars-piguet-meridian-and-more" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: An Aquastar Benthos 500, A Corum Buckingham, An Audemars Piguet Meridian, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Audemars Piguet</div>
+        <p class="models">Meridian</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/an-aquastar-benthos-500-a-corum-buckingham-an-audemars-piguet-meridian-and-more" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: An Aquastar Benthos 500, A Corum Buckingham, An Audemars Piguet Meridian, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Bell &amp; Ross</div>
+        <p class="models">BR-03 Astro, BR-05 Blue Diamond Eagle</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/bell-ross-puts-space-on-the-dial/" target="_blank" rel="noopener">Revolution: Bell &amp; Ross Puts Space on the Dial</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Breitling</div>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/an-aquastar-benthos-500-a-corum-buckingham-an-audemars-piguet-meridian-and-more" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: An Aquastar Benthos 500, A Corum Buckingham, An Audemars Piguet Meridian, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Bulgari</div>
+        <p class="models">Aluminium Special Edition Titanium Chronograph, Aluminium Special Edition Titanium GMT</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/bvlgari-aluminium-special-edition-titanium-chronograph-gmt-watches-hands-on/" target="_blank" rel="noopener">aBlogtoWatch: BVLGARI Aluminium Special Edition Titanium Chronograph &amp; GMT Watches Hands-On</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Corum</div>
+        <p class="models">Buckingham</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/an-aquastar-benthos-500-a-corum-buckingham-an-audemars-piguet-meridian-and-more" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: An Aquastar Benthos 500, A Corum Buckingham, An Audemars Piguet Meridian, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Grand Seiko</div>
+        <p class="models">SLGH031 White Birch</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/grand-seiko-slgh031-white-birch-hands-on/" target="_blank" rel="noopener">Time+Tide: Is the Grand Seiko SLGH031 White Birch the new king of the catalogue?</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">House of Wunder</div>
+        <p class="models">Amplifier</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/introducing-house-of-wunder-refine-your-wild-with-the-amplifier-watch/" target="_blank" rel="noopener">aBlogtoWatch: Introducing House Of Wunder: Refine Your Wild With The Amplifier Watch</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Jaeger LeCoultre</div>
+        <p class="models">Octagon</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/an-aquastar-benthos-500-a-corum-buckingham-an-audemars-piguet-meridian-and-more" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: An Aquastar Benthos 500, A Corum Buckingham, An Audemars Piguet Meridian, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Minerva</div>
+        <p class="models">Crownless</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/laurent-lecamp/" target="_blank" rel="noopener">Revolution: Laurent Lecamp</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Vacheron Constantin</div>
+        <p class="models">FiftySix Complete Calendar, Overseas Perpetual Calendar Ultra-Thin Skeleton</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/2026-vacheron-constantin-fiftysix-complete-calendar-stainless-steel-two-tone-grey-dial-4000e-review-price/" target="_blank" rel="noopener">Monochrome: Hands-on – The Vacheron Constantin FiftySix Complete Calendar in Steel Goes Grey</a><a href="https://www.hodinkee.com/articles/an-aquastar-benthos-500-a-corum-buckingham-an-audemars-piguet-meridian-and-more" target="_blank" rel="noopener">Hodinkee: Bring a Loupe: An Aquastar Benthos 500, A Corum Buckingham, An Audemars Piguet Meridian, And More</a><a href="https://timeandtidewatches.com/vacheron-constantin-czapek-ming-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Vacheron Constantin, Czapek, Ming and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Van Cleef &amp; Arpels</div>
+        <p class="models">Lady Arpels Brise d’Été</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/behind-the-poetic-complications-at-les-ateliers-horlogers-van-cleef-and-arpels" target="_blank" rel="noopener">Hodinkee: Photo Report: Behind The Poetic Complications At Les Ateliers Horlogers Van Cleef &amp; Arpels</a><a href="https://www.fratellowatches.com/interview-van-cleef-arpels-rainer-bernard/" target="_blank" rel="noopener">Fratello: In Conversation With Van Cleef &amp; Arpels’ Rainer Bernard: The Art Of Hiding Complexity</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
