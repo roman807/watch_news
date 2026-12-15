@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-15</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-15 17:13 CET · 19 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 19 new articles — 4 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 3 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 3 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 2 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 2 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, 2 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 2 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>, and 1 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>.
+      
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Formex’s silver-plated meteorite-dial Essence Space Rock gets simultaneous coverage from Worn &amp; Wound and aBlogtoWatch.
+          
+            <span class="bullet-links"><a href="https://wornandwound.com/formex-introduces-a-new-version-of-the-essence-space-rock/" target="_blank" rel="noopener">Worn &amp; Wound</a><span class="sep">·</span><a href="https://www.ablogtowatch.com/new-release-formex-essence-41-and-essence-leggera-41-space-rock-watches/" target="_blank" rel="noopener">aBlogtoWatch</a></span>
+          
+        </li>
+      
+        <li>
+          Greubel Forsey moves the titanium Nano Foudroyante to ongoing production at 10–12 pieces per year, making it the lightest in the series.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/the-new-titanium-greubel-forsey-nano-foudroyante-less-mass-more-flash/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Bell &amp; Ross introduces a selenocentric BR-03 Astro Moon with a photorealistic 3D moon and planetary hour/minute/second indicators.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/bell-ross-br-03-astro-moon-introducing-price/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+        <li>
+          Jacob &amp; Co. unveils a bespoke Doctor Doom-themed Astronomia created for Robert Downey Jr.’s MCU return.
+          
+            <span class="bullet-links"><a href="https://watchesbysjx.com/2026/12/jacob-co-astronomia-doom.html" target="_blank" rel="noopener">SJX</a></span>
+          
+        </li>
+      
+        <li>
+          Tudor continues its F1 marketing push as driver Liam Lawson spotlights the Black Bay Chrono “Carbon 26.”
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/talking-tudor-liam-lawson/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">Chrono24 Premium membership launch</div>
+        <p class="note">Chrono24 is launching a paid membership program in December 2026 called Chrono24 Premium, allowing private collectors to track actual sales prices rather than just listing prices for EUR 15.99/USD 19.99 per month.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/chrono24-launches-premium-membership-collectors-can-now-see-what-watches-actually-sold-for-industry-news/" target="_blank" rel="noopener">Monochrome: News – Private Watch Collectors Can Now Track Real Sales Prices with Chrono24 Premium</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Bell &amp; Ross — BR-03 Astro Moon</div>
+        
+          <ul class="specs">
+            <li>Size: 41mm</li>
+            <li>Movement: Modified automatic, Sellita SW300-1</li>
+            
+            <li>Case material: Matte black ceramic</li>
+            <li>3D photorealistic moon on black aventurine dial</li><li>selenocentric orbiting Mars/Earth/asteroid indicate hours/minutes/seconds</li><li>limited edition of 250 pieces</li>
+            <li>Price: EUR 4,990</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/bell-ross-br-03-astro-moon-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – Bell &amp; Ross Shifts the Centre of Gravity with the New BR-03 Astro Moon</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Elemantra — Harmonisation Instrument No. 1 Nova Lotus Noir</div>
+        
+          <ul class="specs">
+            <li>Size: 41mm</li>
+            <li>Movement: Automatic, ETA 2824-2</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>kinetic dial with three overlapping discs creates evolving &#34;Flower of Life&#34; pattern to indicate time</li><li>limited to 50 pieces</li>
+            <li>Price: CHF 3,490</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/elemantra-harmonisation-instrument-no-1-nova-lotus-noir-flower-of-life-discs-time-display-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The Elemantra Harmonisation Instrument No. 1 Nova Lotus Noir, a Flower of Life in Motion</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Formex — Essence 41 / Essence Leggera 41 Space Rock</div>
+        
+          <ul class="specs">
+            <li>Size: 41mm</li>
+            <li>Movement: Automatic, Sellita SW200-2 Power+ COSC-certified</li>
+            
+            <li>Case material: Stainless steel / Carbon fiber composite with ceramic bezel</li>
+            <li>Muonionalusta meteorite dial electroplated in pure silver</li><li>65-hour power reserve</li><li>limited to 100 pieces annually per version</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://wornandwound.com/formex-introduces-a-new-version-of-the-essence-space-rock/" target="_blank" rel="noopener">Worn &amp; Wound: Formex Introduces a New Version of the Essence Space Rock</a><a href="https://www.ablogtowatch.com/new-release-formex-essence-41-and-essence-leggera-41-space-rock-watches/" target="_blank" rel="noopener">aBlogtoWatch: New Release: Formex Essence 41 And Essence Leggera 41 Space Rock Watches</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Gerald Charles — Maestro GC Sport Tennis</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: Automatic, GCA2001</li>
+            
+            <li>Case material: Darkblast titanium</li>
+            <li>limited edition of 100</li><li>degradé turquoise dial</li><li>8.7mm thick and 64 grams</li>
+            <li>Price: CHF 20,000</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/sport-and-sophistication/" target="_blank" rel="noopener">Revolution: Sport and Sophistication</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Greubel Forsey — Nano Foudroyante (titanium)</div>
+        
+          <ul class="specs">
+            <li>Size: 37.9mm</li>
+            
+            
+            <li>Case material: Titanium</li>
+            <li>nanomechanical complication reduces energy consumption by 1,800-fold vs traditional foudroyantes</li><li>ongoing production of roughly 10–12 pieces per year</li><li>lightest in the series</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/the-new-titanium-greubel-forsey-nano-foudroyante-less-mass-more-flash/" target="_blank" rel="noopener">Fratello: The New Titanium Greubel Forsey Nano Foudroyante — Less Mass, More Flash</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Jacob &amp; Co. — Astronomia &#34;Doom&#34;</div>
+        
+          <ul class="specs">
+            <li>Size: 44mm</li>
+            
+            
+            
+            <li>bespoke piece for Robert Downey Jr.</li><li>Doctor Doom mask motif</li><li>green spinel dial</li><li>flying tourbillon</li><li>rotating globe</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/jacob-co-astronomia-doom.html" target="_blank" rel="noopener">SJX: Jacob &amp; Co. Unveils Astronomia “Doom” for Robert Downey Jr.</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Seiko — Presage HCB012J / Presage HCB013J</div>
+        
+          <ul class="specs">
+            <li>Size: 41.7mm</li>
+            <li>Movement: Automatic, 4R35</li>
+            
+            <li>Case material: Steel</li>
+            <li>textured dials inspired by snow-covered Japanese gardens viewed through an &#34;Enso&#34; circle</li><li>releasing January 2027</li>
+            <li>Price: AUD $895</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-presage-hcb012j-hcb013j-introducing/" target="_blank" rel="noopener">Time+Tide: Seiko prepares for winter with two new Presage models</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Swatch — Soaring Goat</div>
+        
+          <ul class="specs">
+            <li>Size: 41mm</li>
+            <li>Movement: Quartz</li>
+            
+            <li>Case material: Polymer</li>
+            <li>Year of the Goat design by artist Jess Yu</li>
+            <li>Price: $120</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://wornandwound.com/swatch-celebrates-the-year-of-the-goat-with-a-new-watch-designed-by-artist-jess-yu/" target="_blank" rel="noopener">Worn &amp; Wound: Swatch Celebrates the Year of the Goat with a New Watch Designed by Artist Jess Yu</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Tissot — PRX Automatic Chronograph</div>
+        
+          <ul class="specs">
+            <li>Size: 42mm</li>
+            <li>Movement: Automatic, A05.H31</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>blue gradient waffle dial</li><li>60-hour power reserve</li><li>Nivachron hairspring</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/tissot-prx-automatic-chronograph-gradient-blue-waffle-dial-t1374271104101-integrated-bracelet-accessible-review-price/" target="_blank" rel="noopener">Monochrome: First Look – The Tissot PRX Automatic Chronograph Gets a Gradient Blue Waffle Dial</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Elemantra — Harmonisation Instrument No. 1 Nova Lotus Noir</div>
+        <p class="note">Kinetic Flower-of-Life dial on ETA 2824-2; CHF 3,490, limited to 50 pieces.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/elemantra-harmonisation-instrument-no-1-nova-lotus-noir-flower-of-life-discs-time-display-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The Elemantra Harmonisation Instrument No. 1 Nova Lotus Noir, a Flower of Life in Motion</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Formex — Essence 41 / Essence Leggera 41 Space Rock</div>
+        <p class="note">Silver-plated Muonionalusta meteorite dial, COSC SW200-2 Power+, 65h power reserve; 100 pieces per year for each version.</p>
+        <div class="links">
+          <a href="https://wornandwound.com/formex-introduces-a-new-version-of-the-essence-space-rock/" target="_blank" rel="noopener">Worn &amp; Wound: Formex Introduces a New Version of the Essence Space Rock</a><a href="https://www.ablogtowatch.com/new-release-formex-essence-41-and-essence-leggera-41-space-rock-watches/" target="_blank" rel="noopener">aBlogtoWatch: New Release: Formex Essence 41 And Essence Leggera 41 Space Rock Watches</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Spinnaker — Dumas GMT Automatic Inkdial Limited Edition</div>
+        <p class="note">Custom dial by Ben Li, 43mm integrated-lug sports watch, 450 pieces.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/watch-review-spinnaker-dumas-gmt-automatic-inkdial-limited-edition/" target="_blank" rel="noopener">aBlogtoWatch: Watch Review: Spinnaker Dumas GMT Automatic Inkdial Limited Edition</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Berneron — Mirage Miroir</div>
+        <p class="note">38mm asymmetrical timepiece with new Calibre 283 using a mirror-image split-bridge architecture.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/berneron-mirage-miroir" target="_blank" rel="noopener">Hodinkee: Hands-On: The Berneron Mirage Miroir</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Gerald Charles — Maestro GC Sport Tennis</div>
+        <p class="note">Limited edition of 100 in Darkblast titanium with degradé turquoise dial; CHF 20,000.</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/sport-and-sophistication/" target="_blank" rel="noopener">Revolution: Sport and Sophistication</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Greubel Forsey — Nano Foudroyante (titanium)</div>
+        <p class="note">Ongoing production at 10–12 pieces per year; lightest in the series with energy-saving nanomechanical foudroyante.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/the-new-titanium-greubel-forsey-nano-foudroyante-less-mass-more-flash/" target="_blank" rel="noopener">Fratello: The New Titanium Greubel Forsey Nano Foudroyante — Less Mass, More Flash</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Jacob &amp; Co. — Astronomia &#34;Doom&#34;</div>
+        <p class="note">Bespoke piece for Robert Downey Jr. featuring a Doctor Doom mask, green spinel dial, flying tourbillon and rotating globe.</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/jacob-co-astronomia-doom.html" target="_blank" rel="noopener">SJX: Jacob &amp; Co. Unveils Astronomia “Doom” for Robert Downey Jr.</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Bell &amp; Ross</div>
+        <p class="models">BR-03 Astro Moon</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/bell-ross-br-03-astro-moon-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – Bell &amp; Ross Shifts the Centre of Gravity with the New BR-03 Astro Moon</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Bulova</div>
+        <p class="models">Caravelle Sea Hunter</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/henrys-best-watches-of-2026-featuring-iwc-doxa-caravelle-and-more/" target="_blank" rel="noopener">Fratello: Henry’s Best Watches Of 2026: Featuring IWC, Doxa, Caravelle, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Citizen</div>
+        <p class="models">Alarm Date</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratello-on-air-great-vintage-watches-under-e1000/" target="_blank" rel="noopener">Fratello: Fratello On Air: Great Vintage Watches Under €1,000</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">CWC</div>
+        <p class="models">W10</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratello-on-air-great-vintage-watches-under-e1000/" target="_blank" rel="noopener">Fratello: Fratello On Air: Great Vintage Watches Under €1,000</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Doxa</div>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/henrys-best-watches-of-2026-featuring-iwc-doxa-caravelle-and-more/" target="_blank" rel="noopener">Fratello: Henry’s Best Watches Of 2026: Featuring IWC, Doxa, Caravelle, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Grand Seiko</div>
+        <p class="models">vintage mechanicals</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratello-on-air-great-vintage-watches-under-e1000/" target="_blank" rel="noopener">Fratello: Fratello On Air: Great Vintage Watches Under €1,000</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Gruen</div>
+        <p class="models">Curvex</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratello-on-air-great-vintage-watches-under-e1000/" target="_blank" rel="noopener">Fratello: Fratello On Air: Great Vintage Watches Under €1,000</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">IWC</div>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/henrys-best-watches-of-2026-featuring-iwc-doxa-caravelle-and-more/" target="_blank" rel="noopener">Fratello: Henry’s Best Watches Of 2026: Featuring IWC, Doxa, Caravelle, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Omega</div>
+        <p class="models">Constellation Observatory Collection, Speedmaster Professional &#34;Reverse Panda&#34;</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/the-5-best-releases-from-omega-in-2026-list/" target="_blank" rel="noopener">Time+Tide: The 5 best releases from Omega in 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rado</div>
+        <p class="models">Captain Cook MkII</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratello-on-air-great-vintage-watches-under-e1000/" target="_blank" rel="noopener">Fratello: Fratello On Air: Great Vintage Watches Under €1,000</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Seiko</div>
+        <p class="models">6139, Presage HCB012J, Presage HCB013J</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-presage-hcb012j-hcb013j-introducing/" target="_blank" rel="noopener">Time+Tide: Seiko prepares for winter with two new Presage models</a><a href="https://www.fratellowatches.com/fratello-on-air-great-vintage-watches-under-e1000/" target="_blank" rel="noopener">Fratello: Fratello On Air: Great Vintage Watches Under €1,000</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Sinn</div>
+        <p class="models">544</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/henrys-best-watches-of-2026-featuring-iwc-doxa-caravelle-and-more/" target="_blank" rel="noopener">Fratello: Henry’s Best Watches Of 2026: Featuring IWC, Doxa, Caravelle, And More</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Swatch</div>
+        <p class="models">Soaring Goat</p>
+        <div class="links">
+          <a href="https://wornandwound.com/swatch-celebrates-the-year-of-the-goat-with-a-new-watch-designed-by-artist-jess-yu/" target="_blank" rel="noopener">Worn &amp; Wound: Swatch Celebrates the Year of the Goat with a New Watch Designed by Artist Jess Yu</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Tissot</div>
+        <p class="models">PRX Automatic Chronograph, Seastar Navigator</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/tissot-prx-automatic-chronograph-gradient-blue-waffle-dial-t1374271104101-integrated-bracelet-accessible-review-price/" target="_blank" rel="noopener">Monochrome: First Look – The Tissot PRX Automatic Chronograph Gets a Gradient Blue Waffle Dial</a><a href="https://www.fratellowatches.com/fratello-on-air-great-vintage-watches-under-e1000/" target="_blank" rel="noopener">Fratello: Fratello On Air: Great Vintage Watches Under €1,000</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Tudor</div>
+        <p class="models">Black Bay Chrono &#34;Carbon 26&#34;</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/talking-tudor-liam-lawson/" target="_blank" rel="noopener">Revolution: Talking Tudor with Liam Lawson</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
