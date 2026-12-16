@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-16</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-16 17:13 CET · 21 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 21 new articles — 5 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 4 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 3 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 3 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 2 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, 2 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>, 1 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, and 1 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>.
+      
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Seiko&#39;s JDM-limited Star Time &#39;The Moment&#39;—inspired by Shohei Ohtani&#39;s concept—gets dedicated coverage from Monochrome and SJX.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/seiko-star-time-the-moment-hhm001-shohei-ohtani-japanese-domestic-market-jdm-limited-edition-disc-display-introducing-price/" target="_blank" rel="noopener">Monochrome</a><span class="sep">·</span><a href="https://watchesbysjx.com/2026/12/seiko-star-time-the-moment-hhm001j.html" target="_blank" rel="noopener">SJX</a></span>
+          
+        </li>
+      
+        <li>
+          Jacob &amp; Co. makes two headlines: a bespoke Astronomia &#39;Doom&#39; for Robert Downey Jr. and a Hodinkee deep-dive into Geneva établissage.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/jacob-co-astronomia-doom-robert-downey-jr/" target="_blank" rel="noopener">Revolution</a><span class="sep">·</span><a href="https://www.hodinkee.com/articles/a-trip-to-switzerland-with-jacob-and-co" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          A. Lange &amp; Söhne marks 20 years of the Datograph Perpetual with a diamond-set black dial and the return of the platinum bracelet.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/a-lange-sohne-datograph-perpetual-black-diamond-dial-platinum-bracelet-review/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+        <li>
+          Both Citizen and Jacob &amp; Co. unveil Doctor Doom-themed watches ahead of Marvel Studios&#39; Avengers: Doomsday.
+          
+            <span class="bullet-links"><a href="https://www.ablogtowatch.com/citizen-unveils-limited-edition-avengers-dr-doom-watch-ahead-of-doomsday/" target="_blank" rel="noopener">aBlogtoWatch</a><span class="sep">·</span><a href="https://revolutionwatch.com/jacob-co-astronomia-doom-robert-downey-jr/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+        <li>
+          Louis Vuitton reveals its most complicated watch yet, the Escale en Alaska pocket watch with minute repeater, tourbillon, and animated jacquemart.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/the-world-in-your-pocket/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">Female leaders in the watch industry</div>
+        <p class="note">Time+Tide profiles influential women leading watch brands and making strides in modern horology.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/best-female-led-watch-brands/" target="_blank" rel="noopener">Time+Tide: Think women don’t know watches? Meet the female leaders running the industry’s best brands</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">SJX Podcast on auctions and social media</div>
+        <p class="note">The latest SJX Podcast episode analyzes recent New York auction results and the evolving impact of social media on modern watch collecting.</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/sjx-podcast-episode-58-hsny.html" target="_blank" rel="noopener">SJX: SJX Podcast: New York, New Records</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Citizen — Doctor Doom (AW5027-44W)</div>
+        
+          <ul class="specs">
+            <li>Size: 43mm</li>
+            <li>Movement: Eco-Drive</li>
+            
+            <li>Case material: Gray ion-plated</li>
+            <li>Limited to 3,100 pieces</li><li>Dial inspired by Doctor Doom&#39;s metallic mask</li><li>Includes commemorative challenge coin and special display box</li>
+            <li>Price: $495</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/citizen-unveils-limited-edition-avengers-dr-doom-watch-ahead-of-doomsday/" target="_blank" rel="noopener">aBlogtoWatch: Citizen Unveils Doctor Doom Watch Ahead of Marvel Studios’ Avengers: Doomsday</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Lorige — BL-Evolution JOTA #109</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: Manual, Cal. LOR-DB02</li>
+            
+            <li>Case material: Reprocessed Carbon/Carbon brakes from Porsche 963, Grade 5 titanium</li>
+            <li>Seven-day power reserve</li><li>Limited to 38 pieces</li><li>JOTA-inspired red accents</li>
+            <li>Price: Available upon request</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/lorige-bl-evolution-jota-109-made-from-actual-parts-of-a-porsche-963-racer/" target="_blank" rel="noopener">Monochrome: Introducing – Lorige BL-Evolution JOTA #109, Made From Actual Parts of a Porsche 963 Racer</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Moritz Grossmann — Corner Stone Jade</div>
+        
+          <ul class="specs">
+            
+            <li>Movement: Manual, Cal. 102.3</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>Hand-finished Burmese jadeite dial</li><li>Limited to 12 pieces</li><li>60-hour power reserve</li>
+            <li>Price: EUR 35,700</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/moritz-grossmann-corner-stone-jade-dial-green-stainless-steel-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The Moritz Grossmann Corner Stone now with a Jade Stone Dial</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Paulin — Scratch Modul</div>
+        
+          <ul class="specs">
+            <li>Size: 35mm</li>
+            <li>Movement: Quartz, decorated ETA</li>
+            
+            
+            <li>Limited to 50 pieces per color</li><li>Hand-scratched lacquer dial in blue or green</li><li>Custom pixelated layout</li>
+            <li>Price: $668</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-paulin-x-ot-the-podcast-scratch-modul-live-pics" target="_blank" rel="noopener">Hodinkee: Introducing: The Paulin x OT: The Podcast Scratch Modul (Live Pics)</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Seiko — Star Time &#34;The Moment&#34; HHM001J</div>
+        
+          <ul class="specs">
+            <li>Size: 38.4mm</li>
+            <li>Movement: Automatic, LA17</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>JDM limited edition of 705 pieces</li><li>Three-disc time display</li><li>Diamond shield coating</li><li>Case back with Shohei Ohtani signature</li>
+            <li>Price: JPY 1,100,000</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/seiko-star-time-the-moment-hhm001-shohei-ohtani-japanese-domestic-market-jdm-limited-edition-disc-display-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The JDM Seiko Star Time “The Moment” HHM001J, The Commercial Edition of Shohei Ohtani’s Concept</a><a href="https://watchesbysjx.com/2026/12/seiko-star-time-the-moment-hhm001j.html" target="_blank" rel="noopener">SJX: Seiko’s Shohei Ohtani Watch Arrives in Stores</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Circula — Kontur Falcon&#39;s Eye</div>
+        <p class="note">Rectangular Grade 2 titanium integrated-bracelet sports watch with natural stone dial.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/hands-on-circula-kontur-falcons-eye/" target="_blank" rel="noopener">Fratello: The Circula Kontur Falcon’s Eye Dresses Up The Integrated-Bracelet Sports Watch</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hampden — Apprentice</div>
+        <p class="note">Workshop-exclusive mechanical watch assembled by participants in Hampden&#39;s Chicago watchmaking classes.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/putting-together-a-watch-taking-it-home-at-hampdens-first-hand-watchmaking-workshop-in-chicago/" target="_blank" rel="noopener">aBlogtoWatch: Putting Together A Watch &amp; Taking It Home At Hampden’s First Hand Watchmaking Workshop In Chicago</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Kiwame Tokyo — Yane Kuro and Enji</div>
+        <p class="note">Temple-roof-inspired rectangular dress watches with black or burgundy lacquer dials.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/hands-on-kiwame-tokyo-yane-kuro-and-enji/" target="_blank" rel="noopener">Fratello: Hands-On: The Temple-Roof-Inspired Kiwame Tokyo Yane Kuro And Enji</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Nivada Grenchen — Super Antarctic and Chronomaster 100 Years</div>
+        <p class="note">Centennial limited editions with stone dials (aventurine, meteorite, tiger&#39;s eye); limited to 100 pieces each.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/meet-the-nivada-super-antarctic-and-chronomaster-100-years-with-stone-dials/" target="_blank" rel="noopener">Fratello: Meet The Nivada Super Antarctic And Chronomaster 100 Years With Stone Dials</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Paulin — Scratch Modul</div>
+        <p class="note">Limited edition quartz watch with hand-scratched lacquer dial in collaboration with OT: The Podcast.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-paulin-x-ot-the-podcast-scratch-modul-live-pics" target="_blank" rel="noopener">Hodinkee: Introducing: The Paulin x OT: The Podcast Scratch Modul (Live Pics)</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Jacob &amp; Co. — Astronomia &#34;Doom&#34;</div>
+        <p class="note">Bespoke piece for Robert Downey Jr.; second URL covers brand&#39;s Geneva établissage approach.</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/jacob-co-astronomia-doom-robert-downey-jr/" target="_blank" rel="noopener">Revolution: Jacob &amp; Co.’s Astronomia “Doom” Gives Robert Downey Jr. a World to Rule</a><a href="https://www.hodinkee.com/articles/a-trip-to-switzerland-with-jacob-and-co" target="_blank" rel="noopener">Hodinkee: Inside The Manufacture: Exploring Modern Établissage With Jacob &amp; Co.</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Lorige — BL-Evolution JOTA #109</div>
+        <p class="note">Case made from reprocessed Porsche 963 carbon brakes; limited to 38 pieces.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/lorige-bl-evolution-jota-109-made-from-actual-parts-of-a-porsche-963-racer/" target="_blank" rel="noopener">Monochrome: Introducing – Lorige BL-Evolution JOTA #109, Made From Actual Parts of a Porsche 963 Racer</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Moritz Grossmann — Corner Stone Jade</div>
+        <p class="note">Burmese jadeite dial celebrating founder&#39;s 200th anniversary; limited to 12 pieces.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/moritz-grossmann-corner-stone-jade-dial-green-stainless-steel-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The Moritz Grossmann Corner Stone now with a Jade Stone Dial</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne</div>
+        <p class="models">Datograph Perpetual Black Diamond Dial</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/a-lange-sohne-datograph-perpetual-black-diamond-dial-platinum-bracelet-review/" target="_blank" rel="noopener">Monochrome: Hands-on – The A. Lange &amp; Söhne Datograph Perpetual with Black Diamond Dial, and the Return of the Platinum Bracelet</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Breitling</div>
+        <p class="models">Navitimer B09 Chronograph</p>
+        <div class="links">
+          <a href="https://wornandwound.com/review/hands-on-the-new-manually-wound-breitling-navitimer-b09-chronograph/" target="_blank" rel="noopener">Worn &amp; Wound: Hands On: the New Manually Wound Breitling Navitimer B09 Chronograph</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Christopher Ward</div>
+        <p class="models">C1 Loco Classic</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-christopher-ward-c1-loco-classic" target="_blank" rel="noopener">Hodinkee: Hands-On: The Christopher Ward C1 Loco Classic</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Citizen</div>
+        <p class="models">Doctor Doom (AW5027-44W)</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/citizen-unveils-limited-edition-avengers-dr-doom-watch-ahead-of-doomsday/" target="_blank" rel="noopener">aBlogtoWatch: Citizen Unveils Doctor Doom Watch Ahead of Marvel Studios’ Avengers: Doomsday</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hamilton</div>
+        <p class="models">American Classic Cushion Mechanical</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/hands-on-with-the-new-hamilton-american-classic-cushion-mechanical-collection/" target="_blank" rel="noopener">Fratello: Hands-On With The New Hamilton American Classic Cushion Mechanical Collection</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hublot</div>
+        <p class="models">Big Bang Original Winter Ceramic Sapphire</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/hublot-big-bang-original-winter-ceramic-sapphire-review-price/" target="_blank" rel="noopener">Monochrome: First Look – The Hublot Big Bang Original Winter Ceramic Sapphire Hits the Slopes in Style</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Leica</div>
+        <p class="models">ZM 11 Green Spirit</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/the-new-leica-zm-11-green-spirit-watch-channels-the-spirit-of-fine-photography/" target="_blank" rel="noopener">aBlogtoWatch: The New Leica ZM 11 Green Spirit Watch Channels The Spirit Of Fine Photography</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Louis Vuitton</div>
+        <p class="models">Escale en Alaska, Escales Autour du Monde</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/the-world-in-your-pocket/" target="_blank" rel="noopener">Revolution: The World in Your Pocket</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Seiko</div>
+        <p class="models">Star Time &#34;The Moment&#34; HHM001J</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/seiko-star-time-the-moment-hhm001-shohei-ohtani-japanese-domestic-market-jdm-limited-edition-disc-display-introducing-price/" target="_blank" rel="noopener">Monochrome: Introducing – The JDM Seiko Star Time “The Moment” HHM001J, The Commercial Edition of Shohei Ohtani’s Concept</a><a href="https://watchesbysjx.com/2026/12/seiko-star-time-the-moment-hhm001j.html" target="_blank" rel="noopener">SJX: Seiko’s Shohei Ohtani Watch Arrives in Stores</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
