@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-18</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-18 17:02 CET · 19 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 19 new articles — 4 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 4 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>, 3 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 3 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 2 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 1 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 1 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, and 1 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>.
+      
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Ferdinand Berthoud’s inverted Mesure du Temps 1787 Chronomètre, featuring a flying tourbillon and flyback zero-reset, takes top GPHG honors.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/ferdinand-berthoud-mesure-du-temps-1787-chronometre" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Chinese manufacture Peacock marks 70 years with a hand-guilloché central tourbillon priced at just US$5,099.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/peacock-black-hole-curved-guilloche-central-tourbillon-introducing/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          MB&amp;F’s 20th-anniversary HM12 The Guardian is a limited-edition kinetic art piece reportedly selling at a loss.
+          
+            <span class="bullet-links"><a href="https://revolutionwatch.com/max-busser-mbf/" target="_blank" rel="noopener">Revolution</a></span>
+          
+        </li>
+      
+        <li>
+          A Phillips New York auction set a world record for a single sale, raising over US$110 million with strong F.P. Journe results.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/bringing-some-perspective-to-the-auction-market-friday-wind-down/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          Seiko’s 2026 Power Design Project yields seven bold concept watches, including a minimalist &#34;Bar Indices&#34; prototype.
+          
+            <span class="bullet-links"><a href="https://www.ablogtowatch.com/hands-on-with-7-incredible-concept-watches-from-seikos-power-design-project/" target="_blank" rel="noopener">aBlogtoWatch</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">Phillips New York auction record</div>
+        <p class="note">A Phillips New York auction raised over US$110 million, setting a world record for a single watch sale, with analysts arguing the market is sustainable.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/bringing-some-perspective-to-the-auction-market-friday-wind-down/" target="_blank" rel="noopener">Time+Tide: Bringing some perspective to the auction market</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Airain — Type 20 70 Ans in Horizon Blue</div>
+        
+          <ul class="specs">
+            <li>Size: 39mm</li>
+            <li>Movement: Manual-wound Calibre AM2 column-wheel</li>
+            
+            <li>Case material: Stainless steel</li>
+            <li>Flyback function</li><li>Textured Horizon Blue dial</li><li>63-hour power reserve</li><li>Exhibition caseback</li>
+            <li>Price: $5,010</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://wornandwound.com/airain-introduces-the-type-20-70-ans-in-horizon-blue/" target="_blank" rel="noopener">Worn &amp; Wound: Airain Introduces the Type 20 70 ANS in Horizon Blue</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Dennison — Experimental Series ALD Dual Time</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Crystalline titanium and marble</li>
+            <li>Three variations: Order/Chaos, Nature/Nurture, Density/Space</li><li>Limited to 50 pieces per reference</li><li>Collaboration with Worn &amp; Wound</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://wornandwound.com/three-experiments-one-room-recapping-the-dennison-x-worn-wound-experimental-series-showroom-launch/" target="_blank" rel="noopener">Worn &amp; Wound: Three Experiments, One Room: Recapping the Dennison x Worn &amp; Wound Experimental Series Showroom Launch</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">H. Moser &amp; Cie. — Pioneer Tourbillon Arctic Fizz</div>
+        
+          <ul class="specs">
+            <li>Size: 40mm</li>
+            <li>Movement: Self-winding manufacture movement with double-hairspring flying tourbillon</li>
+            <li>Water resistance: 120 meters</li>
+            <li>Case material: Titanium</li>
+            <li>Rotating 60-minute timing bezel</li><li>Textless frosted Arctic Blue fumé dial</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/the-h-moser-cie-pioneer-tourbillon-arctic-fizz-is-a-sporty-expression-of-high-end-watchmaking/" target="_blank" rel="noopener">aBlogtoWatch: The H. Moser &amp; Cie. Pioneer Tourbillon Arctic Fizz Is A Sporty Expression Of High-End Watchmaking</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">House of Wunder — Amplifier</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Angular, jewelry-style square design</li><li>Paired with Wunderflow bracelets</li><li>Available for men and women</li>
+            <li>Price: $7,000 to $90,000</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/house-of-wunder-amplifier-watch-review-a-fresh-design-from-luxury-industry-legacy/" target="_blank" rel="noopener">aBlogtoWatch: House of Wunder Amplifier Watch Review: A Fresh Design From Luxury Industry Legacy</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">March LA.B — Belza Automatic Twin Limited Editions</div>
+        
+          <ul class="specs">
+            <li>Size: 40mm</li>
+            
+            <li>Water resistance: 300m</li>
+            <li>Case material: Bronze</li>
+            <li>Limited to 150 pieces per dial color</li><li>Screw-down crown at 4 o&#39;clock</li><li>Twin-fin surfboard inspired</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/surfs-up-with-the-march-la-b-belza-automatic-twin-limited-editions/" target="_blank" rel="noopener">Fratello: Surf’s Up With The March LA.B Belza Automatic Twin Limited Editions</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">MB&amp;F — HM12 The Guardian</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Kinetic art piece</li><li>20th anniversary edition</li><li>Limited edition due to production costs</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://revolutionwatch.com/max-busser-mbf/" target="_blank" rel="noopener">Revolution: Maximilian Büsser</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Minerva — ExoTourbillon Skeleton and ExoTourbillon Olive Green Yellow Gold</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Balance wheel outside rotating cage (patented construction)</li><li>Limited to 18 pieces each</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/minerva-ceo-laurent-lecamp-on-the-new-exotourbillon-models-video-in-depth/" target="_blank" rel="noopener">Monochrome: Video – Minerva’s CEO on the New ExoTourbillon Models</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Peacock — Black Hole Curved Guilloché Central Tourbillon</div>
+        
+          <ul class="specs">
+            <li>Size: 43.5mm</li>
+            
+            
+            <li>Case material: Grade 5 titanium</li>
+            <li>Central tourbillon with rotating time disks</li><li>Hand-carved 3D guilloché dial</li><li>11.9mm thick</li><li>Available in blue or purple</li>
+            <li>Price: US$5,099</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/peacock-black-hole-curved-guilloche-central-tourbillon-introducing/" target="_blank" rel="noopener">Time+Tide: Affordable prestige courtesy of the Peacock Black Hole Curved Guilloché Central Tourbillon</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Dennison — Experimental Series ALD Dual Time</div>
+        <p class="note">Collaboration with Worn &amp; Wound; crystalline titanium and marble; 50 pieces each</p>
+        <div class="links">
+          <a href="https://wornandwound.com/three-experiments-one-room-recapping-the-dennison-x-worn-wound-experimental-series-showroom-launch/" target="_blank" rel="noopener">Worn &amp; Wound: Three Experiments, One Room: Recapping the Dennison x Worn &amp; Wound Experimental Series Showroom Launch</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Formex — Aria and Essence collections</div>
+        <p class="note">CEO discusses independent business model and manufacturing with Dexel</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/the-superlative-podcast-redefining-value-in-swiss-watchmaking-with-raphael-granito-of-formex/" target="_blank" rel="noopener">aBlogtoWatch: The SUPERLATIVE Podcast: Redefining Value In Swiss Watchmaking With Raphael Granito Of Formex</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Mandetbrote — Orbital</div>
+        <p class="note">Industrial-style orbital gearing; retails under $500</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/hands-on-mandetbrote-orbital/" target="_blank" rel="noopener">Fratello: Hands-On: The Mandetbrote Orbital — A Mad-Max-Like Watch Marvel</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">March LA.B — Belza Automatic Twin Limited Editions</div>
+        <p class="note">Bronze divers inspired by twin-fin surfboards; 300m; 150 pieces each</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/surfs-up-with-the-march-la-b-belza-automatic-twin-limited-editions/" target="_blank" rel="noopener">Fratello: Surf’s Up With The March LA.B Belza Automatic Twin Limited Editions</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Tusenö — Shellback GMT</div>
+        <p class="note">39mm case, sandwich dial, Sellita SW330-2</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratellos-top-5-gmt-watches-of-2026/" target="_blank" rel="noopener">Fratello: Fratello’s Top 5 GMT Watches Of 2026</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">H. Moser &amp; Cie. — Pioneer Tourbillon Arctic Fizz</div>
+        <p class="note">40mm titanium sports watch with rotating bezel and 120m water resistance</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/the-h-moser-cie-pioneer-tourbillon-arctic-fizz-is-a-sporty-expression-of-high-end-watchmaking/" target="_blank" rel="noopener">aBlogtoWatch: The H. Moser &amp; Cie. Pioneer Tourbillon Arctic Fizz Is A Sporty Expression Of High-End Watchmaking</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">House of Wunder — Amplifier</div>
+        <p class="note">First collection; angular square designs ranging from $7,000 to $90,000</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/house-of-wunder-amplifier-watch-review-a-fresh-design-from-luxury-industry-legacy/" target="_blank" rel="noopener">aBlogtoWatch: House of Wunder Amplifier Watch Review: A Fresh Design From Luxury Industry Legacy</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">MB&amp;F — HM12 The Guardian</div>
+        <p class="note">20th anniversary kinetic art piece; limited edition due to production costs</p>
+        <div class="links">
+          <a href="https://revolutionwatch.com/max-busser-mbf/" target="_blank" rel="noopener">Revolution: Maximilian Büsser</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Minerva — ExoTourbillon Skeleton and ExoTourbillon Olive Green Yellow Gold</div>
+        <p class="note">Balance wheel outside the cage; now operating independently from Montblanc; 18 pieces each</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/minerva-ceo-laurent-lecamp-on-the-new-exotourbillon-models-video-in-depth/" target="_blank" rel="noopener">Monochrome: Video – Minerva’s CEO on the New ExoTourbillon Models</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne</div>
+        <p class="models">Datograph Perpetual, Saxonia Annual Calendar</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/best-of-2026-complications.html" target="_blank" rel="noopener">SJX: Best of 2026: Complications</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Airain</div>
+        <p class="models">Type 20 70 Ans in Horizon Blue</p>
+        <div class="links">
+          <a href="https://wornandwound.com/airain-introduces-the-type-20-70-ans-in-horizon-blue/" target="_blank" rel="noopener">Worn &amp; Wound: Airain Introduces the Type 20 70 ANS in Horizon Blue</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Favre Leuba</div>
+        <p class="models">1737 Triple Calendar</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/favre-leuba-1737-triple-calendar-video-review-price/" target="_blank" rel="noopener">Monochrome: Hands-on – The Classic Elegance of the Favre Leuba 1737 Triple Calendar (Incl. Video)</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Ferdinand Berthoud</div>
+        <p class="models">Mesure du Temps 1787 Chronomètre FB 2TV.1</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/ferdinand-berthoud-mesure-du-temps-1787-chronometre" target="_blank" rel="noopener">Hodinkee: Hands-On: Ferdinand Berthoud Mesure du Temps 1787 Chronomètre FB 2TV.1</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Holthinrichs</div>
+        <p class="models">Signature Ornament Heritage Hand Engraved</p>
+        <div class="links">
+          <a href="https://wornandwound.com/review/hands-on-the-holthinrichs-signature-ornament-heritage-hand-engraved/" target="_blank" rel="noopener">Worn &amp; Wound: Hands-On: the Holthinrichs Signature Ornament Heritage Hand Engraved</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">MeisterSinger</div>
+        <p class="models">Panthero Jumping Hour</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/meistersinger-panthero-jumping-hour-black-lacquered-dial-review-price/" target="_blank" rel="noopener">Monochrome: Hands-on – MeisterSinger Panthero Jumping Hour, Revisiting the Original Black Lacquered Dial Edition</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Peacock</div>
+        <p class="models">Black Hole Curved Guilloché Central Tourbillon</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/peacock-black-hole-curved-guilloche-central-tourbillon-introducing/" target="_blank" rel="noopener">Time+Tide: Affordable prestige courtesy of the Peacock Black Hole Curved Guilloché Central Tourbillon</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Seiko</div>
+        <p class="models">Power Design Project Concept Watches</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/hands-on-with-7-incredible-concept-watches-from-seikos-power-design-project/" target="_blank" rel="noopener">aBlogtoWatch: Hands-On With 7 Incredible Concept Watches From Seiko’s Power Design Project</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Singer</div>
+        <p class="models">1970 DualTrack</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/fratellos-top-5-gmt-watches-of-2026/" target="_blank" rel="noopener">Fratello: Fratello’s Top 5 GMT Watches Of 2026</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
