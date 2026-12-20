@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-20</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-20 17:01 CET · 11 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 11 new articles — 3 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 3 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 2 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 2 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, and 1 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>.
+       No new articles from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>, <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a> and <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>.
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Hodinkee goes behind the scenes at Citizen for the 50th anniversary of Eco-Drive.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/the-23-story-of-26-a-week-in-japan-with-citizen-celebrating-50-years-of-eco-drive" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Multiple smaller brands debut new watches today, including Formex&#39;s meteorite-dial limited editions, Arken&#39;s titanium GMT tool watch, and Lorige&#39;s hypercar brake-pad creation.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/new-formex-essence-and-leggera-41-space-rock-watches/" target="_blank" rel="noopener">Fratello</a><span class="sep">·</span><a href="https://timeandtidewatches.com/arken-parabellum-micro-mondays/" target="_blank" rel="noopener">Time+Tide</a><span class="sep">·</span><a href="https://www.ablogtowatch.com/new-release-first-lorige-x-jota-creation-crafted-from-porsche-963-hypercar-brake/" target="_blank" rel="noopener">aBlogtoWatch</a></span>
+          
+        </li>
+      
+        <li>
+          WatchCharts and Morgan Stanley report a fifth consecutive quarter of secondary-market gains, though values remain 28% below the April 2022 peak.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/the-24-story-of-26-the-business-of-watches-podcast-with-watchcharts-top-executives-talk-market-repor" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Fratello pits the new A. Lange &amp; Söhne Datograph Perpetual against the Patek Philippe 5270P.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/sunday-morning-showdown-a-lange-sohne-datograph-perpetual-vs-patek-philippe-perpetual-calendar-5270p/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Field-watch roundups from Monochrome and Time+Tide highlight options from Hamilton and Timex to microbrands like Studio Underd0g and Earthen.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/buying-guide-field-watches-hamilton-tudor-earthen-and-co-cimier-timex-price-specs-review/" target="_blank" rel="noopener">Monochrome</a><span class="sep">·</span><a href="https://timeandtidewatches.com/best-field-watches/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">WatchCharts Q3 secondary market report</div>
+        <p class="note">WatchCharts and Morgan Stanley&#39;s Q3 report shows a fifth consecutive quarter of overall market gains, though growth is slowing and prices remain 28% below the April 2022 peak; Patek Philippe, Audemars Piguet, and Cartier continue to outperform, with A. Lange &amp; Söhne, Tudor, and Vacheron Constantin emerging as standouts.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-24-story-of-26-the-business-of-watches-podcast-with-watchcharts-top-executives-talk-market-repor" target="_blank" rel="noopener">Hodinkee: Year In Review: The #24 Story of &#39;26: The Business Of Watches Podcast With WatchCharts Top Executives Talk Market Reports And Where Prices Might Be Heading</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rolex Bucherer acquisition business analysis</div>
+        <p class="note">aBlogtoWatch podcast analyzes Rolex&#39;s evolving business model following its acquisition of Bucherer and questions the impact on independent retailers.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/ablogtowatch-weekly-podcast-252-the-cost-of-the-crown-titanium-makeovers-from-doxa-and-bulgari-and-the-return-of-the-maverick/" target="_blank" rel="noopener">aBlogtoWatch: aBlogtoWatch Weekly Podcast #252: The Cost Of The Crown, Titanium Makeovers From Doxa And Bulgari, And The Return Of The Maverick</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Arken — Parabellum</div>
+        
+          <ul class="specs">
+            <li>Size: 40mm</li>
+            
+            <li>Water resistance: 200m</li>
+            <li>Case material: Grade 4 titanium</li>
+            <li>Hidden GMT function</li><li>Shock and magnetic resistance meeting ISO standards</li>
+            <li>Price: £700</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/arken-parabellum-micro-mondays/" target="_blank" rel="noopener">Time+Tide: Arken’s new Parabellum is ready for anything</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Formex — Essence Space Rock / Leggera 41 Space Rock</div>
+        
+          <ul class="specs">
+            <li>Size: 41mm</li>
+            
+            
+            <li>Case material: Stainless steel or carbon and ceramic</li>
+            <li>Muonionalusta meteorite dial electroplated in pure silver</li><li>Limited to 100 individually numbered pieces each</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/new-formex-essence-and-leggera-41-space-rock-watches/" target="_blank" rel="noopener">Fratello: Formex Introduces Two New Essence And Leggera 41 Space Rock Watches</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Lorige — BL-Evolution JOTA #109</div>
+        
+          <ul class="specs">
+            <li>Size: 42mm</li>
+            <li>Movement: Hand-wound, Cal. LOR-DB02</li>
+            
+            <li>Case material: Carbon/Carbon (Porsche 963 brake pads)</li>
+            <li>Case and dial crafted from Porsche 963 Hypercar brake pads</li><li>168-hour power reserve</li><li>Limited to 38 pieces</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/new-release-first-lorige-x-jota-creation-crafted-from-porsche-963-hypercar-brake/" target="_blank" rel="noopener">aBlogtoWatch: New Release: First Lorige x JOTA Creation Crafted From Porsche 963 Hypercar Brake</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Arken — Parabellum</div>
+        <p class="note">Grade 4 titanium field watch with hidden GMT</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/arken-parabellum-micro-mondays/" target="_blank" rel="noopener">Time+Tide: Arken’s new Parabellum is ready for anything</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Awake — Sơn Mài Collection</div>
+        <p class="note">Updated 38mm case with Vietnamese lacquer, gold leaf, and hand-guilloché dials</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/awake-watches-son-mai-2026-recap/" target="_blank" rel="noopener">Fratello: How Awake Made Its Sơn Mài Collection More Wearable And Compelling In 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Cimier — 47° North Purple Dusk</div>
+        <p class="note">38mm field watch with purple-to-black fumé dial and ETA 2824-2</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/buying-guide-field-watches-hamilton-tudor-earthen-and-co-cimier-timex-price-specs-review/" target="_blank" rel="noopener">Monochrome: Buying Guide – Colourful Adventures Await, With Five of Today’s Coolest Field Watches</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Earthen — Summit</div>
+        <p class="note">Affordable ceramic field watch</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/best-field-watches/" target="_blank" rel="noopener">Time+Tide: 11 of the best field watches that are ready for your next adventure</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Formex — Essence Space Rock / Leggera 41 Space Rock</div>
+        <p class="note">Muonionalusta meteorite dial limited editions</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/new-formex-essence-and-leggera-41-space-rock-watches/" target="_blank" rel="noopener">Fratello: Formex Introduces Two New Essence And Leggera 41 Space Rock Watches</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Nordic Marine Instruments — Lunør</div>
+        <p class="note">Aurora-themed double moonphase, 39mm, 100m water resistance</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/hands-on-nordic-marine-instruments-lunor-watch-with-an-aurora-themed-double-moonphase-display/" target="_blank" rel="noopener">aBlogtoWatch: Hands-On: Nordic Marine Instruments Lunør Watch With An Aurora-Themed Double Moonphase Display</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Studio Underd0g — 02 Series Field</div>
+        <p class="note">Updated slimmer profile with sapphire-topped sandwich dial</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/best-field-watches/" target="_blank" rel="noopener">Time+Tide: 11 of the best field watches that are ready for your next adventure</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Lorige — BL-Evolution JOTA #109</div>
+        <p class="note">38-piece limited edition crafted from Porsche 963 Carbon/Carbon brake pads</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/new-release-first-lorige-x-jota-creation-crafted-from-porsche-963-hypercar-brake/" target="_blank" rel="noopener">aBlogtoWatch: New Release: First Lorige x JOTA Creation Crafted From Porsche 963 Hypercar Brake</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne</div>
+        <p class="models">Datograph Perpetual</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/sunday-morning-showdown-a-lange-sohne-datograph-perpetual-vs-patek-philippe-perpetual-calendar-5270p/" target="_blank" rel="noopener">Fratello: Sunday Morning Showdown: A. Lange &amp; Söhne Datograph Perpetual Vs. Patek Philippe Perpetual Calendar 5270P</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Citizen</div>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-23-story-of-26-a-week-in-japan-with-citizen-celebrating-50-years-of-eco-drive" target="_blank" rel="noopener">Hodinkee: Year In Review: The #23 Story of &#39;26: A Week In Japan With Citizen Celebrating 50 Years Of Eco-Drive</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hamilton</div>
+        <p class="models">Khaki Field Mechanical Bronze</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/best-field-watches/" target="_blank" rel="noopener">Time+Tide: 11 of the best field watches that are ready for your next adventure</a><a href="https://monochrome-watches.com/buying-guide-field-watches-hamilton-tudor-earthen-and-co-cimier-timex-price-specs-review/" target="_blank" rel="noopener">Monochrome: Buying Guide – Colourful Adventures Await, With Five of Today’s Coolest Field Watches</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Patek Philippe</div>
+        <p class="models">Perpetual Calendar Chronograph 5270P</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/sunday-morning-showdown-a-lange-sohne-datograph-perpetual-vs-patek-philippe-perpetual-calendar-5270p/" target="_blank" rel="noopener">Fratello: Sunday Morning Showdown: A. Lange &amp; Söhne Datograph Perpetual Vs. Patek Philippe Perpetual Calendar 5270P</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Timex</div>
+        <p class="models">MK1 Automatic</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/buying-guide-field-watches-hamilton-tudor-earthen-and-co-cimier-timex-price-specs-review/" target="_blank" rel="noopener">Monochrome: Buying Guide – Colourful Adventures Await, With Five of Today’s Coolest Field Watches</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Tudor</div>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/buying-guide-field-watches-hamilton-tudor-earthen-and-co-cimier-timex-price-specs-review/" target="_blank" rel="noopener">Monochrome: Buying Guide – Colourful Adventures Await, With Five of Today’s Coolest Field Watches</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
