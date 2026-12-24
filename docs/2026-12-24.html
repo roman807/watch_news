@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-24</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-24 17:02 CET · 16 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 16 new articles — 4 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 3 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 2 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 2 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 2 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 2 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>, and 1 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>.
+       No new articles from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>.
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Sylvain Pinaud&#39;s 30-piece Tourbillon in platinum and titanium sells out at CHF 180,000.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/the-16-story-of-26-hands-on-with-the-sylvain-pinaud-tourbillon" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Doxa drops a Grade 5 titanium Sub 300 Ti5 Whitepearl with a full-lume dial.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/spending-the-holiday-season-with-the-doxa-sub-300-ti5-whitepearl/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          SJX Podcast names the Rexhep Rexhepi Chronograph Flyback and a Mathieu Cleguer escapement as 2026 standouts.
+          
+            <span class="bullet-links"><a href="https://watchesbysjx.com/2026/12/sjx-podcast-episode-59.html" target="_blank" rel="noopener">SJX</a></span>
+          
+        </li>
+      
+        <li>
+          Hodinkee’s Business of Watches podcast unpacks secondary-market data with EveryWatch.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/everywatch-co-founder-giovanni-prigigallo" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Dennison and Worn &amp; Wound launch the Experimental Series with avant-garde materials.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/dennison-and-worn-wound-team-up-for-the-experimental-series/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Monochrome rounds up the year’s best dress watches from Chopard, Zenith, and Daniel Roth.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/best-dress-watches-2026-recap-chopard-zenith-naoya-hida-daniel-roth-frederique-constant-berneron-breguet-buying-guide/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">Hodinkee Business of Watches Podcast: EveryWatch Co-Founder Giovanni Prigigallo</div>
+        <p class="note">Hodinkee&#39;s Business of Watches podcast features EveryWatch co-founder Giovanni Prigigallo discussing secondary market data, &#39;Investment Grade&#39; timepieces, the &#39;Top 25 Climbers of 2026,&#39; and a new F.P. Journe collector&#39;s guide.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/everywatch-co-founder-giovanni-prigigallo" target="_blank" rel="noopener">Hodinkee: The Business of Watches Podcast: EveryWatch Co-Founder Giovanni Prigigallo</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">Dennison — Experimental Series</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: Acid-etched titanium</li>
+            <li>Collaboration with Worn &amp; Wound</li><li>ALD Dual Time watches</li><li>Three variants: Order/Chaos, Nature/Nurture, and Density/Space</li><li>White marble and terracotta hobnail dials</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/dennison-and-worn-wound-team-up-for-the-experimental-series/" target="_blank" rel="noopener">Fratello: Dennison And Worn &amp; Wound Team Up For The Experimental Series</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Dennison — Experimental Series</div>
+        <p class="note">Collaboration with Worn &amp; Wound; three ALD Dual Time variants</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/dennison-and-worn-wound-team-up-for-the-experimental-series/" target="_blank" rel="noopener">Fratello: Dennison And Worn &amp; Wound Team Up For The Experimental Series</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Red 5 Watch Works — Project Butters</div>
+        <p class="note">Jump hour with exposed snapping mechanism</p>
+        <div class="links">
+          <a href="https://wornandwound.com/review/hands-on-the-red-5-watch-works-project-butters/" target="_blank" rel="noopener">Worn &amp; Wound: Hands-On: the Red 5 Watch Works “Project Butters”</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Serica — 7505</div>
+        <p class="note">Downsized model featured in Worn &amp; Wound Readers&#39; Poll</p>
+        <div class="links">
+          <a href="https://wornandwound.com/worn-wounds-best-of-2026-readers-poll-best-watch-under-1500/" target="_blank" rel="noopener">Worn &amp; Wound: Worn &amp; Wound’s Best of 2026 Readers’ Poll: Best Watch Under $1,500</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Berneron — Mirage</div>
+        <p class="note">Featured in aBlogtoWatch holiday team picks</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/team-ablogtowatchs-picks-the-watches-we-want-under-our-tree-in-2026/" target="_blank" rel="noopener">aBlogtoWatch: Team aBlogtoWatch’s Picks: The Watches We Want Under Our Tree In 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">J.N. Shapiro — Zenith collaboration</div>
+        <p class="note">Gold collaboration with Zenith featured in holiday picks</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/team-ablogtowatchs-picks-the-watches-we-want-under-our-tree-in-2026/" target="_blank" rel="noopener">aBlogtoWatch: Team aBlogtoWatch’s Picks: The Watches We Want Under Our Tree In 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Mathieu Cleguer — New escapement</div>
+        <p class="note">Highlighted in SJX Podcast&#39;s Best Independent Watchmaking of 2026</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/sjx-podcast-episode-59.html" target="_blank" rel="noopener">SJX: SJX Podcast: Best Independent Watchmaking of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rexhep Rexhepi — Chronograph Flyback</div>
+        <p class="note">Highlighted in SJX Podcast&#39;s Best Independent Watchmaking of 2026</p>
+        <div class="links">
+          <a href="https://watchesbysjx.com/2026/12/sjx-podcast-episode-59.html" target="_blank" rel="noopener">SJX: SJX Podcast: Best Independent Watchmaking of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Sylvain Pinaud — Tourbillon</div>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-16-story-of-26-hands-on-with-the-sylvain-pinaud-tourbillon" target="_blank" rel="noopener">Hodinkee: Year In Review: The #16 Story of &#39;26: The Sylvain Pinaud Tourbillon</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Bulova</div>
+        <p class="models">Jimmy A-11</p>
+        <div class="links">
+          <a href="https://wornandwound.com/worn-wounds-best-of-2026-readers-poll-best-watch-under-1500/" target="_blank" rel="noopener">Worn &amp; Wound: Worn &amp; Wound’s Best of 2026 Readers’ Poll: Best Watch Under $1,500</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Chopard</div>
+        <p class="models">L.U.C 1860 Blue</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/best-dress-watches-2026-recap-chopard-zenith-naoya-hida-daniel-roth-frederique-constant-berneron-breguet-buying-guide/" target="_blank" rel="noopener">Monochrome: Recap – The Best Dress Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Daniel Roth</div>
+        <p class="models">Extra-Plat</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/best-dress-watches-2026-recap-chopard-zenith-naoya-hida-daniel-roth-frederique-constant-berneron-breguet-buying-guide/" target="_blank" rel="noopener">Monochrome: Recap – The Best Dress Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Doxa</div>
+        <p class="models">Sub 300 Ti5 Whitepearl</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/spending-the-holiday-season-with-the-doxa-sub-300-ti5-whitepearl/" target="_blank" rel="noopener">Fratello: Spending The Holiday Season With The Doxa Sub 300 Ti5 Whitepearl</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hamilton</div>
+        <p class="models">Ventura Electric</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/team-ablogtowatchs-picks-the-watches-we-want-under-our-tree-in-2026/" target="_blank" rel="noopener">aBlogtoWatch: Team aBlogtoWatch’s Picks: The Watches We Want Under Our Tree In 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Longines</div>
+        <p class="models">Conquest Chrono Ski Edition 2027</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/top-5-longines-watches-launched-in-2026-lists/" target="_blank" rel="noopener">Time+Tide: Zach’s top 5 Longines watches launched in 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Universal Genève</div>
+        <p class="models">Gilt Shadow</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/the-3-watches-russell-wore-most-in-2026-are-lists/" target="_blank" rel="noopener">Time+Tide: The 3 watches Russell wore most in 2026 are…</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Zenith</div>
+        <p class="models">G.F.J. collaboration with Naoya Hida, Gold collaboration with J.N. Shapiro</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/best-dress-watches-2026-recap-chopard-zenith-naoya-hida-daniel-roth-frederique-constant-berneron-breguet-buying-guide/" target="_blank" rel="noopener">Monochrome: Recap – The Best Dress Watches of 2026</a><a href="https://www.ablogtowatch.com/team-ablogtowatchs-picks-the-watches-we-want-under-our-tree-in-2026/" target="_blank" rel="noopener">aBlogtoWatch: Team aBlogtoWatch’s Picks: The Watches We Want Under Our Tree In 2026</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
