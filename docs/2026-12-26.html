@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2026-12-26</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2026-12-26 17:00 CET · 13 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 13 new articles — 2 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 2 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 2 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 2 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 2 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 2 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>, and 1 from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>.
+       No new articles from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>.
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Andersen Genève’s Rattrapante Mondial, combining world-time and split-seconds chronograph in a sub-12mm case, tops Hodinkee’s Geneva highlights.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/the-11-story-of-26-i-spent-last-week-in-geneva-and-the-andersen-geneve-rattrapante-mondial-was-the-b" target="_blank" rel="noopener">Hodinkee</a></span>
+          
+        </li>
+      
+        <li>
+          Time+Tide details a busy release week with Seiko’s Star Time, Pragma stone-dial P1 models, Laurent Ferrier’s Square Auto Jubilé, and Hublot’s white-ceramic Big Bang.
+          
+            <span class="bullet-links"><a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide</a></span>
+          
+        </li>
+      
+        <li>
+          aBlogtoWatch’s year-end staff picks spotlight sleeper favorites including Ebel’s vintage El Primero chronograph and RZE’s titanium field watch.
+          
+            <span class="bullet-links"><a href="https://www.ablogtowatch.com/team-ablogtowatchs-picks-the-watches-we-wore-most-in-2026/" target="_blank" rel="noopener">aBlogtoWatch</a></span>
+          
+        </li>
+      
+        <li>
+          Fratello uncovers the wild provenance of a 96mm Patek Philippe “Goliath” traded for a soldier’s cigarette rations in 1950s Paris.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/the-watch-and-the-wearer-the-gis-cigarette-ration-patek/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Timex draws flak after its “Analog Life Essentials” campaign used AI-generated imagery that clashed with its analogue-living message.
+          
+            <span class="bullet-links"><a href="https://wornandwound.com/watches-stories-gear-timexs-ai-snafu-dunesday-numbers-and-one-wearable-to-rule-them-all/" target="_blank" rel="noopener">Worn &amp; Wound</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    <p class="empty">No business news today.</p>
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    
+      
+      <div class="group">
+        <div class="heading">BA111OD — Chapter 7 Chronometer</div>
+        
+          <ul class="specs">
+            <li>Size: 35mm and 40mm</li>
+            <li>Movement: Automatic, Soprod P024</li>
+            
+            <li>Case material: Ceramic</li>
+            <li>Monochromatic ceramic</li><li>Integrated bracelet</li>
+            <li>Price: $1,850</li>
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/ba111od-expands-chapter-7-chronometer-collection-with-a-trio-of-ceramic-watches/" target="_blank" rel="noopener">aBlogtoWatch: BA111OD Expands Chapter 7 Chronometer Collection With A Trio Of Ceramic Watches</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Hublot — Big Bang Original</div>
+        
+          <ul class="specs">
+            
+            
+            
+            <li>Case material: White ceramic</li>
+            <li>Winter-themed</li><li>100-piece limited edition</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Seiko, Pragma, Laurent Ferrier and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Laurent Ferrier — Square Auto Jubilé</div>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Seiko, Pragma, Laurent Ferrier and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Paulin — Scratch Modul</div>
+        
+          <ul class="specs">
+            <li>Size: 35mm</li>
+            
+            
+            
+            <li>Hand-scratched brass dial beneath colored lacquer</li><li>Pixelated 12 o&#39;clock marker</li><li>8.2mm thick profile</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://www.fratellowatches.com/scratching-the-design-itch-the-new-paulin-x-ot-the-podcast-scratch-modul/" target="_blank" rel="noopener">Fratello: Scratching The Design Itch — The New Paulin × OT: The Podcast Scratch Modul</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Pragma — P1 Perseverance</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Jade and sodalite stone dials</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Seiko, Pragma, Laurent Ferrier and more</a>
+        </div>
+      </div>
+    
+      
+      <div class="group">
+        <div class="heading">Seiko — Star Time</div>
+        
+          <ul class="specs">
+            
+            
+            
+            
+            <li>Revolving blue discs</li>
+            
+          </ul>
+        
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Seiko, Pragma, Laurent Ferrier and more</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">BA111OD — Chapter 7 Chronometer</div>
+        <p class="note">Trio of ceramic integrated-braceletblack and white models with Soprod P024 automatic, priced at $1,850.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/ba111od-expands-chapter-7-chronometer-collection-with-a-trio-of-ceramic-watches/" target="_blank" rel="noopener">aBlogtoWatch: BA111OD Expands Chapter 7 Chronometer Collection With A Trio Of Ceramic Watches</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Paulin — Scratch Modul</div>
+        <p class="note">Collaboration with OT: The Podcast; limited to 50 pieces per color in blue and green.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/scratching-the-design-itch-the-new-paulin-x-ot-the-podcast-scratch-modul/" target="_blank" rel="noopener">Fratello: Scratching The Design Itch — The New Paulin × OT: The Podcast Scratch Modul</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Pragma — P1 Perseverance</div>
+        <p class="note">New jade and sodalite stone-dial models concluding the series.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Seiko, Pragma, Laurent Ferrier and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">RZE — UTD-8000-CKO</div>
+        <p class="note">Titanium daily-wear pick by the aBlogtoWatch team.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/team-ablogtowatchs-picks-the-watches-we-wore-most-in-2026/" target="_blank" rel="noopener">aBlogtoWatch: Team aBlogtoWatch’s Picks: The Watches We Wore Most In 2026</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Andersen Genève — Rattrapante Mondial</div>
+        <p class="note">World’s first wristwatch combining world-time and split-seconds chronograph; 38.8mm and under 12mm thick.</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-11-story-of-26-i-spent-last-week-in-geneva-and-the-andersen-geneve-rattrapante-mondial-was-the-b" target="_blank" rel="noopener">Hodinkee: Year In Review: The #11 Story of &#39;26: I Spent Last Week In Geneva, And The Andersen Geneve Rattrapante Mondial Was The Best Thing I Saw</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Laurent Ferrier — Square Auto Jubilé</div>
+        <p class="note">Released for the co-founder’s 80th birthday.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Seiko, Pragma, Laurent Ferrier and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Patek Philippe — Goliath pocket watch</div>
+        <p class="note">96mm silver pocket watch (movement No. 111925) acquired by a US soldier via cigarette-ration trade in 1950s Paris.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/the-watch-and-the-wearer-the-gis-cigarette-ration-patek/" target="_blank" rel="noopener">Fratello: The Watch And The Wearer: The GI’s Cigarette-Ration Patek</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Cartier</div>
+        <p class="models">Roadster, Santos de Cartier Chronograph, Santos-Dumont</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/the-top-5-cartier-watch-releases-of-2026-list/" target="_blank" rel="noopener">Time+Tide: The 5 best releases from Cartier in 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Ebel</div>
+        <p class="models">Sport Chronograph &#39;El Primero&#39;</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/team-ablogtowatchs-picks-the-watches-we-wore-most-in-2026/" target="_blank" rel="noopener">aBlogtoWatch: Team aBlogtoWatch’s Picks: The Watches We Wore Most In 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Hublot</div>
+        <p class="models">Big Bang Original</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Seiko, Pragma, Laurent Ferrier and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Longines</div>
+        
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-12-story-of-26-a-deep-dive-into-the-longines-heritage-workshop" target="_blank" rel="noopener">Hodinkee: Year In Review: The #12 Story of &#39;26: A Deep Dive Into The Longines Heritage Workshop</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Seiko</div>
+        <p class="models">Star Time</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/seiko-pragma-laurent-ferrier-last-week-in-watches/" target="_blank" rel="noopener">Time+Tide: New releases from Seiko, Pragma, Laurent Ferrier and more</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Timex</div>
+        
+        <div class="links">
+          <a href="https://wornandwound.com/watches-stories-gear-timexs-ai-snafu-dunesday-numbers-and-one-wearable-to-rule-them-all/" target="_blank" rel="noopener">Worn &amp; Wound: Watches, Stories, &amp; Gear: Timex’s AI Snafu, Dunesday Numbers, and One Wearable to Rule Them All</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Tudor</div>
+        <p class="models">Black Bay 54 Gilt</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/team-ablogtowatchs-picks-the-watches-we-wore-most-in-2026/" target="_blank" rel="noopener">aBlogtoWatch: Team aBlogtoWatch’s Picks: The Watches We Wore Most In 2026</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
