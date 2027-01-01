@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch News — 2027-01-01</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #4702ad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #a78bfa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .description { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .description a { color: var(--accent); text-decoration: none; }
+  .description a:hover { text-decoration: underline; }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .back-link:hover { color: var(--accent); }
+  .layout { display: flex; align-items: flex-start; gap: 2.5rem; }
+  .sidebar {
+    flex: 0 0 160px;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.3rem 0 0.3rem 0.65rem;
+    border-left: 2px solid var(--border);
+  }
+  .sidebar a:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sidebar a.sub { padding-left: 1.3rem; font-size: 0.8rem; }
+  .wrap { flex: 1 1 auto; min-width: 0; max-width: 720px; }
+  @media (max-width: 780px) {
+    body { padding: 1.5rem 1rem; }
+    .layout { flex-direction: column; gap: 1rem; }
+    .sidebar {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar a {
+      border-left: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .sidebar a.sub { padding-left: 0.55rem; font-size: 0.8rem; }
+  }
+  h2.section {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  h3.subsection {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--accent);
+    scroll-margin-top: 1rem;
+  }
+  .discovery-line { margin: 0 0 1rem; }
+  .discovery-line a { color: var(--accent); text-decoration: none; }
+  .discovery-line a:hover { text-decoration: underline; }
+  .highlights-label { margin: 0 0 0.5rem; font-weight: 600; }
+  ul.summary-bullets {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.9rem 2rem;
+  }
+  ul.summary-bullets li { margin-bottom: 0.55rem; }
+  ul.summary-bullets li:last-child { margin-bottom: 0; }
+  .bullet-links { margin-left: 0.4rem; font-size: 0.85rem; }
+  .bullet-links a { color: var(--accent); text-decoration: none; }
+  .bullet-links a:hover { text-decoration: underline; }
+  .bullet-links .sep { color: var(--muted); margin: 0 0.3rem; }
+  .empty { color: var(--muted); font-style: italic; }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .group .heading { font-weight: 600; }
+  .group .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .models { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .group .links { margin-top: 0.4rem; font-size: 0.9rem; }
+  .group .links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 0.3rem; }
+  .group .links a:last-child { margin-bottom: 0; }
+  .group .links a:hover { text-decoration: underline; }
+  .group ul.specs { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  .group ul.specs li { margin-bottom: 0.15rem; }
+  ul.archive-list { list-style: none; margin: 0; padding: 0; }
+  ul.archive-list li { margin-bottom: 0.5rem; }
+  ul.archive-list a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  ul.archive-list a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#summary">Summary</a>
+      <a href="#business-news">Business News</a>
+      <a href="#new-releases">New Releases</a>
+      <a href="#brands-covered">Brands Covered</a>
+      <a href="#microbrands" class="sub">Microbrands</a>
+      <a href="#independents" class="sub">Independents</a>
+      <a href="#mainstream-brands" class="sub">Mainstream Brands</a>
+    </nav>
+    <div class="wrap">
+      <header>
+        <a class="back-link" href="index.html">← Back to archive</a>
+        <h1>Daily Watch News Digest</h1>
+        <div class="meta">2027-01-01 17:00 CET · 23 new articles</div>
+      </header>
+
+  <h2 class="section" id="summary">Summary</h2>
+  
+    <p class="discovery-line">
+      We discovered 23 new articles — 6 from <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener">Fratello</a>, 4 from <a href="https://www.hodinkee.com/" target="_blank" rel="noopener">Hodinkee</a>, 4 from <a href="https://monochrome-watches.com/" target="_blank" rel="noopener">Monochrome</a>, 4 from <a href="https://timeandtidewatches.com/" target="_blank" rel="noopener">Time+Tide</a>, 2 from <a href="https://www.ablogtowatch.com/" target="_blank" rel="noopener">aBlogtoWatch</a>, 2 from <a href="https://wornandwound.com/" target="_blank" rel="noopener">Worn &amp; Wound</a>, and 1 from <a href="https://watchesbysjx.com/" target="_blank" rel="noopener">SJX</a>.
+       No new articles from <a href="https://revolutionwatch.com/" target="_blank" rel="noopener">Revolution</a>.
+    </p>
+  
+  
+    <p class="highlights-label">Some highlights:</p>
+    <ul class="summary-bullets">
+      
+        <li>
+          Rolex launches the 39mm annual-calendar Perpetual Padellone, while a vintage Antarctic-provenance Explorer 1016 surfaces.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/the-2-story-of-26-the-rolex-perpetual-padellone-hands-on-live-pics-video-technical-brief-competition" target="_blank" rel="noopener">Hodinkee</a><span class="sep">·</span><a href="https://www.fratellowatches.com/graham-blyths-rolex-explorer-1016-in-antarctica/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Vacheron Constantin builds momentum with the Overseas Dual Time Cardinal Points and a record vintage sale; AP’s Swatch “Royal Pop” collab ruled culture.
+          
+            <span class="bullet-links"><a href="https://www.hodinkee.com/articles/the-brand-everyone-was-talking-about-this-year" target="_blank" rel="noopener">Hodinkee</a><span class="sep">·</span><a href="https://www.fratellowatches.com/the-watch-and-the-wearer-fernando-rein-lorings-vacheron-constantin/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+        <li>
+          Microbrand highlights include Kuoe’s Swiss-powered Funade, Lorier’s acquisition by Worn &amp; Wound, and the debut of OraOrea.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/hands-on-new-kuoe-funade-90-014-collection/" target="_blank" rel="noopener">Fratello</a><span class="sep">·</span><a href="https://timeandtidewatches.com/meighans-most-worn-watches-2026/" target="_blank" rel="noopener">Time+Tide</a><span class="sep">·</span><a href="https://wornandwound.com/my-year-in-watches-the-view-from-the-other-side/" target="_blank" rel="noopener">Worn &amp; Wound</a></span>
+          
+        </li>
+      
+        <li>
+          Armin Strom and Ferdinand Berthoud represent high-end independents with complex resonance and fusée-and-chain tourbillon pieces.
+          
+            <span class="bullet-links"><a href="https://monochrome-watches.com/the-best-high-end-horology-timepieces-of-2026/" target="_blank" rel="noopener">Monochrome</a></span>
+          
+        </li>
+      
+        <li>
+          Chrono24 reports a booming secondary market, with Vacheron Constantin breaking into the top 10 and dress-watch demand rising among collectors under 40.
+          
+            <span class="bullet-links"><a href="https://www.fratellowatches.com/the-secondary-watch-market-in-2026-what-did-we-buy/" target="_blank" rel="noopener">Fratello</a></span>
+          
+        </li>
+      
+    </ul>
+  
+
+  <h2 class="section" id="business-news">Business News</h2>
+  
+    
+      <div class="group">
+        <div class="heading">Chrono24 2026 secondary market report</div>
+        <p class="note">Chrono24&#39;s annual report shows a booming secondary market driven by primary market stagnation, with dress watch demand rising among collectors under 40; Rolex remains dominant but its influence has dipped since 2023, while Vacheron Constantin surged into the top 10.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/the-secondary-watch-market-in-2026-what-did-we-buy/" target="_blank" rel="noopener">Fratello: The Secondary Watch Market In 2026 – What Did We Buy?</a>
+        </div>
+      </div>
+    
+  
+
+  <h2 class="section" id="new-releases">New Releases</h2>
+  
+    <p class="empty">No new releases identified today.</p>
+  
+
+  <h2 class="section" id="brands-covered">Brands Covered</h2>
+
+  <h3 class="subsection" id="microbrands">Microbrands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Arcange — Selenograph</div>
+        <p class="note">Sophisticated complete calendar from young French microbrand.</p>
+        <div class="links">
+          <a href="https://wornandwound.com/our-favorite-watches-of-2026/" target="_blank" rel="noopener">Worn &amp; Wound: Our Favorite Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Awake</div>
+        <p class="note">Featured in Time+Tide&#39;s French avant-garde panel.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/what-defines-the-avant-garde-in-french-watchmaking-today-video/" target="_blank" rel="noopener">Time+Tide: What defines the Avant-Garde in French watchmaking today?</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Baltic — Stepgraph Pebble</div>
+        <p class="note">37mm hand-wound chronograph with sector dials under €2,000.</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/recap-best-vintage-inspired-watches-of-2026/" target="_blank" rel="noopener">Monochrome: Recap – The Best Vintage-Inspired Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Beaubleu</div>
+        <p class="note">Featured in Time+Tide&#39;s French avant-garde panel.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/what-defines-the-avant-garde-in-french-watchmaking-today-video/" target="_blank" rel="noopener">Time+Tide: What defines the Avant-Garde in French watchmaking today?</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Buci Paris</div>
+        <p class="note">Featured in Time+Tide&#39;s French avant-garde panel.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/what-defines-the-avant-garde-in-french-watchmaking-today-video/" target="_blank" rel="noopener">Time+Tide: What defines the Avant-Garde in French watchmaking today?</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Kuoe — Funade 90-014</div>
+        <p class="note">First Swiss-made move; Sellita SW261-1 hand-wound caliber.</p>
+        <div class="links">
+          <a href="https://www.fratellowatches.com/hands-on-new-kuoe-funade-90-014-collection/" target="_blank" rel="noopener">Fratello: Hands-On With The New Kuoe Funade 90-014 Collection</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Lorier — Hyperion GMT &#34;Skyward&#34;</div>
+        <p class="note">Acquired by Worn &amp; Wound during 2026.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/meighans-most-worn-watches-2026/" target="_blank" rel="noopener">Time+Tide: The 3 watches Meighan wore most in 2026 are…</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Nordic Marine Instruments — LUNØR</div>
+        <p class="note">$899 Scandinavian-designed moonphase with Miyota 9015.</p>
+        <div class="links">
+          <a href="https://www.ablogtowatch.com/watch-giveaway-nordic-marine-instruments-lunor/" target="_blank" rel="noopener">aBlogtoWatch: WATCH GIVEAWAY: Nordic Marine Instruments LUNØR</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">OraOrea — Coriolis Pointer Date</div>
+        <p class="note">New brand launched by Worn &amp; Wound co-owner after Lorier acquisition.</p>
+        <div class="links">
+          <a href="https://wornandwound.com/my-year-in-watches-the-view-from-the-other-side/" target="_blank" rel="noopener">Worn &amp; Wound: My Year in Watches: The View from the Other Side</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Toledano &amp; Chan — B/1 Dazzle</div>
+        <p class="note">WWI-inspired camouflage patterns.</p>
+        <div class="links">
+          <a href="https://wornandwound.com/our-favorite-watches-of-2026/" target="_blank" rel="noopener">Worn &amp; Wound: Our Favorite Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Version</div>
+        <p class="note">Featured in Time+Tide&#39;s French avant-garde panel.</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/what-defines-the-avant-garde-in-french-watchmaking-today-video/" target="_blank" rel="noopener">Time+Tide: What defines the Avant-Garde in French watchmaking today?</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="independents">Independents</h3>
+  
+    
+      <div class="group">
+        <div class="heading">Armin Strom — Minute Repeater Resonance 12:59</div>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/the-best-high-end-horology-timepieces-of-2026/" target="_blank" rel="noopener">Monochrome: Recap – The Best High-End Horology Timepieces of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Ming — 57.05 Comet</div>
+        
+        <div class="links">
+          <a href="https://monochrome-watches.com/just-because-the-watches-wed-actually-buy-monochrome-teams-favourite-releases-of-2026/" target="_blank" rel="noopener">Monochrome: Just Because – The Watches We’d Actually Buy: MONOCHROME Team’s Favourite Releases of 2026</a>
+        </div>
+      </div>
+    
+  
+
+  <h3 class="subsection" id="mainstream-brands">Mainstream Brands</h3>
+  
+    
+      <div class="group">
+        <div class="heading">A. Lange &amp; Söhne</div>
+        <p class="models">Saxonia Annual Calendar</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/best-calendar-watches-of-2026-annual-perpetual-calendars-recap/" target="_blank" rel="noopener">Monochrome: Recap – The Best Calendar Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Angelus</div>
+        <p class="models">Tinkler 1958 Quarter Repeater</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/recap-best-vintage-inspired-watches-of-2026/" target="_blank" rel="noopener">Monochrome: Recap – The Best Vintage-Inspired Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Audemars Piguet</div>
+        <p class="models">Royal Oak Perpetual Calendar Openworked, Royal Pop</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-brand-everyone-was-talking-about-this-year" target="_blank" rel="noopener">Hodinkee: Essays: The Brand Everyone Was Talking About This Year</a><a href="https://monochrome-watches.com/best-calendar-watches-of-2026-annual-perpetual-calendars-recap/" target="_blank" rel="noopener">Monochrome: Recap – The Best Calendar Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Blancpain</div>
+        <p class="models">Carrousel Incliné</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/the-best-high-end-horology-timepieces-of-2026/" target="_blank" rel="noopener">Monochrome: Recap – The Best High-End Horology Timepieces of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Grand Seiko</div>
+        <p class="models">SLGB006 Ice Forest at Dawn, SLGH035 Genbi Valley</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/the-top-5-grand-seiko-watches-of-2026-lists/" target="_blank" rel="noopener">Time+Tide: The top 5 Grand Seiko watches of 2026 we went hands-on with</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">IWC</div>
+        <p class="models">Big Pilot ProSet</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/best-calendar-watches-of-2026-annual-perpetual-calendars-recap/" target="_blank" rel="noopener">Monochrome: Recap – The Best Calendar Watches of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Jaeger-LeCoultre</div>
+        <p class="models">Master Control Chronomètre Perpetual Calendar</p>
+        <div class="links">
+          <a href="https://monochrome-watches.com/just-because-the-watches-wed-actually-buy-monochrome-teams-favourite-releases-of-2026/" target="_blank" rel="noopener">Monochrome: Just Because – The Watches We’d Actually Buy: MONOCHROME Team’s Favourite Releases of 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Rolex</div>
+        <p class="models">Explorer (custom white gold), Explorer 1016, Perpetual Padellone</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-1-story-of-26-talking-watches-with-brad-pitt-and-david-fincher" target="_blank" rel="noopener">Hodinkee: Year In Review: The #1 Story of &#39;26: Talking Watches With Brad Pitt And David Fincher</a><a href="https://www.hodinkee.com/articles/the-2-story-of-26-the-rolex-perpetual-padellone-hands-on-live-pics-video-technical-brief-competition" target="_blank" rel="noopener">Hodinkee: Year In Review: The #2 Story of &#39;26: The Rolex Perpetual Padellone [Hands-On, Live Pics, Video, Technical Brief, Competition, &amp; Personal Thoughts]</a><a href="https://www.fratellowatches.com/graham-blyths-rolex-explorer-1016-in-antarctica/" target="_blank" rel="noopener">Fratello: The Watch And The Wearer: Graham Blyth’s Antarctic Rolex Explorer 1016</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Tudor</div>
+        <p class="models">Black Bay Chrono, Monarch, Northflag</p>
+        <div class="links">
+          <a href="https://timeandtidewatches.com/the-5-best-tudor-releases-from-2026-lists/" target="_blank" rel="noopener">Time+Tide: The 5 best releases from Tudor in 2026</a>
+        </div>
+      </div>
+    
+      <div class="group">
+        <div class="heading">Vacheron Constantin</div>
+        <p class="models">Overseas Dual Time Cardinal Points, Ref. 4195</p>
+        <div class="links">
+          <a href="https://www.hodinkee.com/articles/the-brand-everyone-was-talking-about-this-year" target="_blank" rel="noopener">Hodinkee: Essays: The Brand Everyone Was Talking About This Year</a><a href="https://www.fratellowatches.com/the-watch-and-the-wearer-fernando-rein-lorings-vacheron-constantin/" target="_blank" rel="noopener">Fratello: The Watch And The Wearer: Fernando Rein Loring’s Vacheron Constantin</a>
+        </div>
+      </div>
+    
+  
+
+    </div>
+  </div>
+  
+</div>
+</body>
+</html>
